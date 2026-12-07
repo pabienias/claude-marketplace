@@ -8,7 +8,7 @@ allowed-tools: Read, Glob, Grep, AskUserQuestion, ToolSearch, WebFetch, Bash(git
 
 # Submit
 
-Write the MR/PR title and description, get approval, then create the MR/PR. The template is a starting point. Add, drop or adapt sections to fit the scope.
+Write the MR/PR title and description, get approval, then create the MR/PR. The description is for a reviewer, not a record of the work. The artifacts hold far more than belongs in it.
 
 ## Preconditions
 
@@ -30,14 +30,13 @@ Arguments: $ARGUMENTS
 
 ## Process
 
-1. **Draft.** Write the title and description from `${CLAUDE_PLUGIN_ROOT}/skills/submit/template.md`.
-   - Overview, Ticket and Key changes: from discovery, plan and diff.
-   - Deviations and Decisions: from the summary and the review decisions.
-   - Worth testing: from the plan acceptance criteria and the diff.
-   - Impact: from the diff (migrations, config, flags, breaking changes) and the follow-ups in summary and review.
-   - Verification: the evidence level and what was observed, from the review. Without a review, `checks only` with the verification command and its result from the summary.
-   - Automated run: only when `auto-run.md` exists. The auto decisions a reviewer should know and the deferred items.
-   - References: from the arguments and the artifacts.
+1. **Draft.** Write the title and description from `${CLAUDE_PLUGIN_ROOT}/skills/submit/template.md`. Select, do not transcribe.
+   - Overview, Ticket and Key changes: from the plan and the diff.
+   - Decisions: only a decision or deviation that a reviewer would otherwise question, or that changes what the ticket asked. Take them from the summary, the review and `auto-run.md`.
+   - Worth testing: the main scenarios from the acceptance criteria, and any check nobody has done yet.
+   - Notes: only what someone must act on, from the diff and the follow-ups.
+   - Leave out: verification results and coverage, evidence levels, review rounds and ids, decisions about internal details, and follow-ups that do not block the merge or release.
+   - Keep to the template's limits. Cut until it fits.
 2. **Approve.** Show the title and description. Ask with `AskUserQuestion`: create, create as draft, change, or stop. Apply changes and ask again.
 3. **Create.** Push the branch if needed. Create the MR/PR against the target branch with the approved title and description. Without a CLI or tool, give the user the final text.
 4. **Hand-off.** Show the MR/PR link.
@@ -53,4 +52,4 @@ Only when the arguments contain `--auto`. `sdlc:auto` sets it. Read `${CLAUDE_PL
 - High level. Name files, classes and core functions. No code and no line-by-line changes.
 - Write a conditional section only when it has content.
 - Every question goes through `AskUserQuestion`.
-- Short sentences. Facts only.
+- Short and simple. Core facts only. When in doubt, leave it out.

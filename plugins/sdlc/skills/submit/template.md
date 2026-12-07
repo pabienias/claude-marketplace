@@ -1,42 +1,31 @@
 # MR/PR Description
 
-A starting point. Add, drop or adapt sections to fit the scope. Always keep Overview, Key changes, Worth testing and Verification. Write other sections only when they have content. Short bullets. No code.
+Short and simple: a reviewer reads it in a minute. Core facts only. When in doubt, leave it out. No code.
 
 Title: the main commit subject, in the project's commit convention.
 
 ```md
 ## Overview
-<one sentence on the goal; two or three only if the scope is complex>
+<one sentence on what was done>
 
 ## Ticket
 <verified link>
 
 ## Key changes
-- <area>: <what changed> (`path/or/Class`)
-- <area>: <what changed> (`path/or/Class`) - review focus: <why>
-
-## Deviations
-- <planned> → <done> - <reason>
+- <area or module>: <what changed> (`path`)
 
 ## Decisions
-- <decision a reviewer may question, e.g. new pattern, refactor, restructure> - <reason>
+- <decision or deviation> - <reason in a few words>
 
 ## Worth testing
-- <concrete scenario, including edge cases and failure paths; setup if needed>
+- <concrete scenario>
 
-## Verification
-- Evidence: checks only | runtime | runtime with captures | not available: <reason>
-- <what was run and what was observed>
-
-## Automated run
-- <decision made by the auto policy that a reviewer should know>
-- Deferred: <id> - <item>
-
-## Impact
-- <breaking change, migration, config or env change, feature flag, deploy order, dependent MR/PR, follow-up>
-
-## References
-- <screenshot, doc, spec, related MR/PR or code>: <link>
+## Notes
+- <what someone must act on: breaking change, migration, config, flag, deploy order, dependent MR/PR, blocking follow-up, link the user gave>
 ```
 
-For a change with no behaviour change, Worth testing is one line: no behaviour change, and how it was verified.
+Limits:
+- Key changes: at most 5 bullets. One per area or module, not per file.
+- Decisions: at most 3 bullets. Only when there is one.
+- Worth testing: at most 5 bullets. For a change with no behaviour change, one line: no behaviour change.
+- Notes: only when there is something to act on.
