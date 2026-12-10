@@ -54,7 +54,7 @@ Read `Planning Readiness` in the discovery file.
 - Business language. Say what the user or system gains, not how to code it.
 - Each phase is a small, independently reviewable and testable increment. Order phases by dependency.
 - Each phase has its own acceptance criteria. They must be testable and specific. Where useful, trace them to requirements from discovery.
-- Each phase states its evidence. `checks`: the verification command and the tests are enough. `runtime: <what to observe>`: the phase changes something a running system shows, such as a screen, an interface response, stored data or a call to another system. Name each state to observe.
+- Each phase states its evidence. `checks`: the verification command and the tests are enough. `runtime: <what to observe>`: the phase changes something a running system shows, such as a screen, an interface response, stored data or a call to another system. Name each state to observe. For a screen, also name the viewports and, when a design exists, the design reference per state. Then add the criterion that the screen matches the reference by design properties.
 - Core changes: list every change to a public contract, an integration with another system or dependency, and data or schema. Write `none` if there are none.
 - Each phase states expected tests (kinds and level), not test code. Plan to extend an existing test only if discovery or a scan confirmed it covers that path. Otherwise plan the first test for it.
 - Steps are plain items inside a phase. Name the affected area for each step.

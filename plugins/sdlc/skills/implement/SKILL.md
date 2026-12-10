@@ -47,7 +47,7 @@ Check in this order. Collect what fails into questions for the Q&A.
 - If nothing blocks, say so in one line and go on. Do not ask permission to skip.
 - Show the setup: phase count, branch, verification command, commit convention, project skills, decisions. Wait for approval.
 - After approval: check out the branch, or create it from the current one. For a plan source, create `implementation-summary.md` next to the plan from `${CLAUDE_PLUGIN_ROOT}/skills/implement/template.md` and write the decisions into it. For a review source, reuse the existing summary.
-- Baseline: for a plan source, if a phase asks for `runtime` evidence of something visible, run the `runtime-verifier` agent in `baseline` mode before the first phase. Pass: the plan path, those phases, the evidence directory `<dir>/evidence/` and the project skills. On `not available`, record the reason in the summary and go on.
+- Baseline: for a plan source, if a phase asks for `runtime` evidence of something visible, run the `runtime-verifier` agent in `baseline` mode before the first phase. Pass: the plan path, those phases with their exact states, and viewports for screens, the evidence directory `<dir>/evidence/`, the project skills and a budget of 10 minutes. On `not available`, record the reason in the summary and go on.
 
 ## Phase loop
 
@@ -62,7 +62,7 @@ Run phases in plan order. Respect `Depends on`. For each phase:
    - On `fail`: max 2 fix rounds, then ask the user.
      - Round 1: send the findings to the same developer agent.
      - Round 2: start a new `developer` agent with `model: opus`. Pass what a new developer gets, plus the findings of both rounds, and say that partial changes exist. Use this agent for the rest of the phase.
-4. **Approve.** Show the developer's report, the verifier's report and the proposed commit message. Ask: approve and commit, request changes, or stop.
+4. **Approve.** Show the developer's report, the verifier's report and the proposed commit message. When captures of the phase exist, open at least one per new state, compare it with the design reference, and say what is not aligned yet. Ask: approve and commit, request changes, or stop.
    - On request changes: send the feedback to the developer. Go back to Verify.
    - With a review source the user may also choose `auto`: commit the remaining batches without asking while the verifier passes. A `fail` after the fix rounds or a `blocked` report still asks.
 5. **Commit.** Stage the files from the developer's report. Commit with the approved message. One commit per phase.
@@ -101,5 +101,6 @@ Only when the arguments contain `--auto`. `sdlc:auto` sets it. Read `${CLAUDE_PL
 - Stay in scope. Only the current phase. Anything else noticed goes to Follow-ups.
 - Technology agnostic. Follow the guidelines the plan names and the patterns in the repository.
 - Verification is the project's own command, run verbatim by the agents.
+- Brief the `runtime-verifier` with explicit states, viewports, the design reference and a budget. Never ask for every screen at every viewport, and never point it to a previous run's method.
 - Every question and approval goes through `AskUserQuestion`.
 - Short messages. Show the agents' reports as they are. Do not narrate.

@@ -20,7 +20,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:submit` | skill | Drafts the MR/PR title and description from the branch diff and the sdlc artifacts, shows them for approval, then pushes the branch and creates the MR/PR. Platform agnostic. Does not change code. |
 | `sdlc:auto` | skill | Runs all stages in order with `--auto` and ends on a draft MR/PR. The policy in `skills/auto/policy.md` replaces most approvals. Keeps a run log in `.ai/dev/<name>/auto-run.md` and can resume. User-invoked only. Does not merge. |
 | `sdlc:codebase-context-scanner` | agent | Read-only repository scan used by `context-discovery` and `plan`. |
-| `sdlc:runtime-verifier` | agent | Checks the local setup, runs the project locally and observes what the plan phases name as `runtime` evidence. Saves captures to `.ai/dev/<name>/evidence/`. Used by `review` and, for a baseline, by `implement`. Does not edit. |
+| `sdlc:runtime-verifier` | agent | Checks the local setup, runs the project locally and observes what the plan phases name as `runtime` evidence. Saves captures to `.ai/dev/<name>/evidence/`. Observes screens in a headless browser by default, and uses your own browser only for signed-in or cross-tab flows. Works within a time budget. Used by `review` and, for a baseline, by `implement`. Does not edit. |
 | `sdlc:developer` | agent | Implements one phase: code and tests, runs the project's verification command. When you answer one of its tool calls directly, it stops and reports with status `feedback` before going on. Used by `implement`. Does not commit. |
 | `sdlc:verifier` | agent | Checks one implemented phase: verification command, acceptance criteria, tests, scope. Used by `implement`. Does not edit. |
 | `sdlc:requirements-reviewer` | agent | Checks the finished implementation against ticket, discovery, plan criteria, recorded decisions and an optional reference implementation. Used by `review`. Does not edit. |
@@ -40,7 +40,7 @@ Auto: `sdlc:auto <task>` runs the same stages. You answer the discovery question
 
 ## Evidence
 
-Each plan phase states its evidence: `checks` (verification command and tests) or `runtime: <what to observe>`. For `runtime`, `review` runs the `runtime-verifier`. The review and the MR/PR description state the level reached: `checks only`, `runtime`, `runtime with captures` or `not available: <reason>`. A missing local setup gives `not available`, not a failed review.
+Each plan phase states its evidence: `checks` (verification command and tests) or `runtime: <what to observe>`. For `runtime`, `review` runs the `runtime-verifier`, unless earlier evidence already covers the reviewed code. The agent may write one capture script outside the working tree to drive a headless browser that is already installed. It never installs tools. The review and the MR/PR description state the level reached: `checks only`, `runtime`, `runtime with captures` or `not available: <reason>`. A missing local setup gives `not available`, not a failed review.
 
 ## Models
 

@@ -45,7 +45,7 @@ Status: draft | approved | approved (auto)
 
 **Tests:** <kinds and level expected: unit, integration, e2e, manual>
 
-**Evidence:** checks | runtime: <what to observe in the running system, each state>
+**Evidence:** checks | runtime: <what to observe in the running system, each state; for a screen also the viewports and the design reference per state>
 
 **Acceptance criteria:**
 - [ ] <testable, specific criterion>
