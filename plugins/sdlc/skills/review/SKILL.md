@@ -60,7 +60,7 @@ If `implementation-review.md` exists:
 
 1. Round = previous round + 1. If the branch head equals `Reviewed at`, say that nothing changed and stop.
 2. Pass the document and the previous `Reviewed at` commit to both agents. They re-check items not `met` and findings marked `fixed`, and review only the diff since that commit. Pass the `runtime-verifier` only the observations that did not pass, or all of them when the previous level was `not available`.
-3. Ids never change. New findings continue the numbering. From round 2 on, add only `high` findings and regressions.
+3. Ids never change. New findings continue the numbering. From round 2 on, add only `high` findings and regressions. Exception: check the requirements of amendments added since the last round in full, as in round 1.
 4. After round 3, ask: accept the remaining open items as follow-ups, or continue.
 
 ## Auto mode

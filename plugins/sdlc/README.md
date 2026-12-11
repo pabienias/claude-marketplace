@@ -16,6 +16,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:context-discovery` | skill | Gathers task context, sets a planning readiness status, writes `.ai/dev/<name>/context-discovery.md` after approval. Does not plan. |
 | `sdlc:plan` | skill | Reads `context-discovery.md`, honours its readiness status, runs a short Q&A, writes `.ai/dev/<name>/implementation-plan.md` as a draft, shows a short summary and marks the plan approved on approval. Does not code. |
 | `sdlc:implement` | skill | Reads `implementation-plan.md` (refuses a `draft` plan), or the fix batches of `implementation-review.md`, runs a readiness gate and a short Q&A, implements phase by phase with the `developer` and `verifier` agents, commits one phase at a time after approval, writes `.ai/dev/<name>/implementation-summary.md`. Does not plan or review. |
+| `sdlc:amend` | skill | Adds a requirement change to the documents of a task that already has a plan. Keeps all existing text, marks the lines the change replaces `(superseded by A<n>)`, adds new phases for `implement` and lists the ticket and MR/PR follow-ups. Does not code. |
 | `sdlc:review` | skill | Reads the summary, plan and discovery, reviews the finished implementation with the `requirements-reviewer` and `code-reviewer` agents, and the `runtime-verifier` agent when the plan asks for `runtime` evidence, collects decisions per finding, writes `.ai/dev/<name>/implementation-review.md` with fix batches for `implement`. Does not change code. |
 | `sdlc:submit` | skill | Drafts the MR/PR title and description from the branch diff and the sdlc artifacts, shows them for approval, then pushes the branch and creates the MR/PR. Platform agnostic. Does not change code. |
 | `sdlc:auto` | skill | Runs all stages in order with `--auto` and ends on a draft MR/PR. The policy in `skills/auto/policy.md` replaces most approvals. Keeps a run log in `.ai/dev/<name>/auto-run.md` and can resume. User-invoked only. Does not merge. |
@@ -28,13 +29,15 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 
 ## Permissions
 
-Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation.
+Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation.
 
 For an unattended `sdlc:auto` run, also allow the push and the MR/PR creation command of your platform. The `runtime-verifier` runs the project's own start commands; allow those per project.
 
 ## Flow
 
 Manual: `context-discovery` → `plan` → `implement` → `review` → `implement` (fix batches) → `review` … until the review status is `approved` → `submit`.
+
+Requirement change after planning: `amend` → `implement` → `review` → `submit`.
 
 Auto: `sdlc:auto <task>` runs the same stages. You answer the discovery questions. After that it asks only what `skills/auto/policy.md` lists as an escalation, for example a plan with core changes or a finding that conflicts with a project convention. It stops on a draft MR/PR with the state `Ready`, `Waiting` or `Blocked`.
 

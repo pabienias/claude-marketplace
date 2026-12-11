@@ -14,6 +14,7 @@ You receive: paths to context discovery, plan, summary and guidelines; ticket ch
 ## Do
 
 - Collect the requirements: confirmed facts and constraints from discovery, scope and acceptance criteria from the plan, ticket changes. One row each, with its source.
+- Skip lines marked `(superseded by A<n>)`. The amendment `A<n>` in the plan's `## Amendments` replaces them.
 - Read the decisions, deviations and follow-ups in the summary. They are approved. A difference they explain is `deviates (<decision>)`, not a gap.
 - Run `git diff <base>...<branch>` to see the changes. Read a changed file in full when a requirement depends on it.
 - Check each requirement against the code: `met`, `partial`, `missing` or `deviates`. Cite `path:line` or name the gap.

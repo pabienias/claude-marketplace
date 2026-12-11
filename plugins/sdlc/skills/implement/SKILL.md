@@ -99,6 +99,7 @@ Only when the arguments contain `--auto`. `sdlc:auto` sets it. Read `${CLAUDE_PL
 - No assumptions. A gap in the plan or a `blocked` report goes to the user. Never resolve it silently.
 - Never edit source files yourself. Code changes go only through the `developer` agent. You edit only the plan or review markers, item statuses and the summary.
 - Stay in scope. Only the current phase. Anything else noticed goes to Follow-ups.
+- A line marked `(superseded by A<n>)` no longer applies. Leave it out of what you pass to the agents.
 - Technology agnostic. Follow the guidelines the plan names and the patterns in the repository.
 - Verification is the project's own command, run verbatim by the agents.
 - Brief the `runtime-verifier` with explicit states, viewports, the design reference and a budget. Never ask for every screen at every viewport, and never point it to a previous run's method.
