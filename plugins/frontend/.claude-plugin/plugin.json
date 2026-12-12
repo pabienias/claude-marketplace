@@ -1,0 +1,9 @@
+{
+  "name": "frontend",
+  "description": "Frontend engineering rules for coding agents: code structure, components, data and business logic, hooks and server/client rendering",
+  "author": {
+    "name": "Piotr Bienias",
+    "email": "pa.bienias@gmail.com"
+  },
+  "keywords": ["frontend", "react", "components", "hooks", "guidelines"]
+}
