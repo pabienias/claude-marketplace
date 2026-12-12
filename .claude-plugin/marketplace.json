@@ -20,6 +20,11 @@
       "name": "system-design",
       "source": "./plugins/system-design",
       "description": "System design from draft notes: charter, requirements, architecture options, decisions and an independent review in one design document"
+    },
+    {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "Frontend engineering rules for coding agents: code structure, components, data and business logic, hooks and server/client rendering"
     }
   ]
 }

@@ -1,2 +1,5 @@
 # AI dev artefacts
 .ai/dev/
+
+# Plugin eval results
+plugins/*/evals/results/
