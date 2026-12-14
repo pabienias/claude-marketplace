@@ -1,6 +1,6 @@
 # Security triggers
 
-A change matches when it touches any of these. Read by `sdlc:plan` to set the `Security review` line of the plan.
+A change matches when it touches any of these. Read by `sdlc:plan` to set the `Security review` line of the plan, and by `sdlc:review` to check the diff when that line is `no`.
 
 - authentication, authorization or session handling
 - input that arrives from outside the system

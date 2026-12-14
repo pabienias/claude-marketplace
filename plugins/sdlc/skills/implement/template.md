@@ -16,7 +16,7 @@ Structure of `implementation-summary.md`. Keep every section. Write `none` if em
 - <decision from Q&A, a blocked phase or user feedback> - <reason>
 
 ## Phases
-- Phase N: <title> - done `<commit>` | in progress | not started
+- Phase N: <title> - done `<commit>`, <n> changed lines | in progress | not started
   - Deviation: <what differs from the plan and why>
 - Review <round> / Batch N: <title> - done `<commit>` | in progress
 

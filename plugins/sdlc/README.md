@@ -17,7 +17,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:plan` | skill | Reads `context-discovery.md`, honours its readiness status, runs a short Q&A, sets a gate per phase and the security review line, checks the draft in a pre-flight, writes `.ai/dev/<name>/implementation-plan.md` as a draft, shows a short summary and marks the plan approved on approval. Does not code. |
 | `sdlc:implement` | skill | Reads `implementation-plan.md` (refuses a `draft` plan), or the fix batches of `implementation-review.md`, runs a readiness gate and a short Q&A, implements phase by phase with the `developer` and `verifier` agents, commits one phase at a time, after approval where the phase is gated, writes `.ai/dev/<name>/implementation-summary.md`. Does not plan or review. |
 | `sdlc:amend` | skill | Adds a requirement change to the documents of a task that already has a plan. Keeps all existing text, marks the lines the change replaces `(superseded by A<n>)`, adds new phases for `implement` and lists the ticket and MR/PR follow-ups. Does not code. |
-| `sdlc:review` | skill | Reads the summary, plan and discovery, reviews the finished implementation with the `requirements-reviewer` and `code-reviewer` agents, and the `runtime-verifier` agent when the plan asks for `runtime` evidence, collects decisions per finding, writes `.ai/dev/<name>/implementation-review.md` with fix batches for `implement`. Does not change code. |
+| `sdlc:review` | skill | Reads the summary, plan and discovery, reviews the finished implementation with the `requirements-reviewer` and `code-reviewer` agents, the built-in code review for bugs, the `security-reviewer` agent when the plan or the diff calls for it, and the `runtime-verifier` agent when the plan asks for `runtime` evidence, has the `refuter` agent test the bug and security findings, collects decisions per finding, writes `.ai/dev/<name>/implementation-review.md` with fix batches for `implement`. Does not change code. |
 | `sdlc:submit` | skill | Drafts the MR/PR title and description from the branch diff and the sdlc artifacts, shows them for approval, then pushes the branch and creates the MR/PR. Platform agnostic. Does not change code. |
 | `sdlc:auto` | skill | Runs all stages in order with `--auto` and ends on a draft MR/PR. The policy in `skills/auto/policy.md` replaces most approvals. Keeps a run log in `.ai/dev/<name>/auto-run.md` and can resume. User-invoked only. Does not merge. |
 | `sdlc:codebase-context-scanner` | agent | Read-only repository scan used by `context-discovery` and `plan`. |
@@ -26,10 +26,13 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:verifier` | agent | Checks one implemented phase: verification command, acceptance criteria, tests, scope. Used by `implement`. Does not edit. |
 | `sdlc:requirements-reviewer` | agent | Checks the finished implementation against ticket, discovery, plan criteria, recorded decisions and an optional reference implementation. Used by `review`. Does not edit. |
 | `sdlc:code-reviewer` | agent | Runs the verification command, reviews the diff against the project's conventions first, marks fixes that conflict with them as `incompatible` and recorded decisions that conflict with them as `decided`. Used by `review`. Does not edit. |
+| `sdlc:security-reviewer` | agent | Calls the built-in security review on the branch and returns its findings. Used by `review`. Does not edit. |
+| `sdlc:refuter` | agent | Tries to disprove each correctness and security finding from the code. Returns `confirmed`, `refuted` or `unproven` with evidence. Used by `review`. Does not edit. |
+| `references/security-triggers.md` | reference | The kinds of change that call for a security review. Read by `plan` and `review`. |
 
 ## Permissions
 
-Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation. An ungated phase commits without a question from the skill; your permission settings still apply to the commit itself.
+Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation. An ungated phase commits without a question from the skill; your permission settings still apply to the commit itself. `review` pre-approves the `Skill` tool to call the built-in code review and security review.
 
 For an unattended `sdlc:auto` run, also allow the push and the MR/PR creation command of your platform. The `runtime-verifier` runs the project's own start commands; allow those per project.
 
@@ -43,7 +46,9 @@ Lane: `context-discovery` sets `fast` for a small, well-understood task in one m
 
 Gates: the plan marks a phase `Gate: yes` when it touches a core change, changes a screen, or rests on an assumption taken automatically. `implement` asks for approval before the commit of a gated phase only. At setup you can gate every phase or none.
 
-Security review: `plan` checks the scope against `references/security-triggers.md`, asks on a match and records the answer in the plan.
+Security review: `plan` checks the scope against `references/security-triggers.md`, asks on a match and records the answer in the plan. `review` runs the security track on `yes`. On `no` it checks the diff against the same list and asks once on a match.
+
+Review tracks: requirements, code quality and correctness always run. Correctness is the built-in code review, at `low` effort in the `fast` lane, `medium` in the `full` lane and `high` when the plan has core changes. A diff over 400 changed lines is reviewed in runs of consecutive phase commits. The `refuter` tests every correctness and security finding: `confirmed` is recommended for a fix, `unproven` is yours to decide, `refuted` is listed as dropped. The built-in security review always compares the branch with the repository's default branch. A `REVIEW.md` at the repository root is passed to the `code-reviewer` as a guideline. In the `fast` lane the review asks one question for all decisions and runs one round.
 
 Auto: `sdlc:auto <task>` runs the same stages. You answer the discovery questions. After that it asks only what `skills/auto/policy.md` lists as an escalation, for example a plan with core changes or a finding that conflicts with a project convention. It stops on a draft MR/PR with the state `Ready`, `Waiting` or `Blocked`.
 
@@ -60,3 +65,5 @@ Each plan phase states its evidence: `checks` (verification command and tests) o
 | `verifier` | `sonnet` |
 | `requirements-reviewer`, `code-reviewer` | `sonnet`. `opus` in auto mode. |
 | `runtime-verifier` | `sonnet` |
+| `security-reviewer`, `refuter` | `sonnet` |
+| Correctness track | The built-in code review, on the session model. |

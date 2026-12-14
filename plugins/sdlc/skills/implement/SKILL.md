@@ -75,7 +75,7 @@ Run phases in plan order. Respect `Depends on`. For each phase:
    - On request changes: send the feedback to the developer. Go back to Verify.
    - With a review source the user may also choose `auto`: commit the remaining batches without asking while the verifier passes. A `fail` after the fix rounds or a `blocked` report still asks.
 5. **Commit.** Stage the files from the developer's report. Commit with the approved message, or the proposed one for an ungated phase. One commit per phase.
-6. **Record.** Tick the steps and mark the phase `[done]`. Update the summary: status, commit, deviations, follow-ups. For a review source, also set the status of every item the batch closes to `fixed <commit>` in `implementation-review.md`, and record the batch under Phases in the summary as `Review <round> / Batch N`.
+6. **Record.** Tick the steps and mark the phase `[done]`. Update the summary: status, commit, changed lines of the commit without tests, lock files and generated files, deviations, follow-ups. For a review source, also set the status of every item the batch closes to `fixed <commit>` in `implementation-review.md`, and record the batch under Phases in the summary as `Review <round> / Batch N`.
 
 ## Progress markers
 

@@ -16,8 +16,13 @@ You receive: base and branch, the verification command, paths to guidelines, rel
 - Run the verification command verbatim first. Report the result as is. If it fails, report only that and stop.
 - Read the guidelines and the project skills before the code. They define the conventions. Where they are silent, apply general practice.
 - Run `git diff <base>...<branch>`. Read new files in full. Compare with how similar existing code in the repository does the same things.
-- Review for: placement of files and module boundaries; single responsibility and size of units; readability; coupling between modules; presentation separated from logic; duplication; open to extension without change; naming consistent with the repository; error handling; dead code and unused exports.
-- Review tests for: realistic scenarios, one per branch; no impossible states; no tests that restate the code or assert constants.
+- Review for: placement of files and module boundaries; single responsibility and size of units; readability; coupling between modules; presentation separated from logic; duplication; naming consistent with the repository; error handling; dead code and unused exports.
+- Also report:
+  - speculative generality: an abstraction, parameter, option or extension point with a single use and no requirement behind it,
+  - a missing extension point, only when the plan or discovery names an upcoming variant, or the diff already contains a second similar case,
+  - an error that is caught and neither handled, reported nor rethrown.
+- Review tests for: realistic scenarios, one per branch; no impossible states; no tests that restate the code or assert constants; no test that asserts how the code works (internal calls, their order, private state) instead of what it produces; no test whose only assertion checks a value the test itself configured.
+- A `REVIEW.md` you are given is a guideline like the others.
 - Each finding has a severity, evidence as `path:line` and a one-line fix. `high`: defect risk, or a convention violation that will spread. `medium`: maintainability. `low`: nit.
 - Compare each fix with the conventions. If a guideline, a project skill or the surrounding code does it differently, mark the finding `incompatible: <convention>` and keep it.
 - Drop a finding that a decision or deviation explains. Exception: if the decision itself conflicts with a guideline or a project skill, keep the finding once and mark it `decided: <decision>`.
@@ -31,6 +36,7 @@ You receive: base and branch, the verification command, paths to guidelines, rel
 - Do not prefer a general pattern over a project convention.
 - Do not give language- or framework-specific advice that the project's guidelines do not back.
 - Do not report a decided deviation as a finding, except a decision that conflicts with a guideline or a project skill.
+- Do not report what the verification command or the linter already enforces.
 - Do not report a guess as a fact.
 
 ## Output
