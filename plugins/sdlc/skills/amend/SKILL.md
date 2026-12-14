@@ -37,10 +37,12 @@ Arguments: $ARGUMENTS
    - Id: `A<n>`, the next number in the plan's `## Amendments`, else `A1`.
    - Append ` (superseded by A<n>)` to each line from the Impact list. Change nothing else in it. In a table row, put it inside the last cell.
    - Discovery: add the amendment and its reference.
-   - Plan: add the amendment and one or more phases after the last one. Follow the Plan rules of `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md`. Set `Status: draft`.
+   - Plan: add the amendment and one or more phases after the last one. Follow the Plan rules of `${CLAUDE_PLUGIN_ROOT}/skills/plan/SKILL.md`, so each new phase states its `Gate`. Run its Pre-flight on the new phases. Set `Status: draft`.
+   - Lane: a `fast` task becomes `full` when the amendment brings the plan past 2 phases or adds a Core change. Record it in the amendment entry. Leave the plan's `Lane` line as it is.
+   - Security review: check the amendment as the Security review line section of the plan skill says. Record the result in the amendment entry. `yes` in the entry or in the plan means the review runs.
    - Summary, if present: add the decision, the new phases and the follow-ups. Set its status to `in progress`.
    - Review: leave it as it is.
-5. **Approve.** Show a short summary, at most ~15 lines: per file what was added and which lines were superseded, the Q&A decisions, core changes and unconfirmed assumptions. Ask with `AskUserQuestion`: approve, change or stop.
+5. **Approve.** Show a short summary, at most ~15 lines: per file what was added and which lines were superseded, the Q&A decisions, core changes, unconfirmed assumptions, the lane and the security review line. Ask with `AskUserQuestion`: approve, change or stop.
    - On change: apply it, show only what changed, and ask again.
    - On approve: set the plan to `Status: approved`.
    - On stop: leave the plan as `draft` and say so. `sdlc:implement` does not run a draft.

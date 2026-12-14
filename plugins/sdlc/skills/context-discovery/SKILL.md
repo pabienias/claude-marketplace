@@ -2,7 +2,7 @@
 name: context-discovery
 description: Gathers and validates context for a task or ticket before implementation planning. Produces context-discovery.md with a planning readiness status.
 when_to_use: Use when the user gives a ticket, task or feature description and wants to start work, or asks to prepare, analyze or discover context before planning. Do not use for planning or coding itself, or when the user only asks a question about the code.
-argument-hint: "[ticket key | file path | task text] [extra context, links, files]"
+argument-hint: "[ticket key | file path | task text] [--fast | --full] [extra context, links, files]"
 allowed-tools: Read, Grep, Glob, Agent, ToolSearch, AskUserQuestion, Bash(jq:*), Bash(grep:*), Bash(sed:*), Bash(head:*)
 ---
 
@@ -56,6 +56,7 @@ Higher source wins over lower. Flag conflicts between sources.
 6. **Ask.** Ask the user what blocks or weakens planning, including doubts raised in Challenge.
    - Ask with the `AskUserQuestion` tool, not as plain chat text. Use plain chat only when no sensible options exist.
    - Max 4 questions per round (one tool call), ranked by impact on the plan.
+   - Ask a question only when its answer does not depend on another question that is still open. A dependent question goes to Open Questions.
    - Prefer confirming questions ("I read X as Y. Correct?") over open ones. Offer likely answers as options and mark the best guess as recommended. The user can always answer with "Other".
    - Check every option against the guidelines before recommending it. If an option deviates from one, say so in its description and name the guideline.
    - If an answer is a question, answer it and ask again before recording it.
@@ -64,7 +65,8 @@ Higher source wins over lower. Flag conflicts between sources.
    
    Apply the answers and re-check. If the user cannot answer, keep it as an open question. Do not loop.
 7. **Set status.** See Planning readiness.
-8. **Write.** See Output.
+8. **Set lane.** See Lane.
+9. **Write.** See Output.
 
 ## Planning readiness
 
@@ -73,6 +75,20 @@ Higher source wins over lower. Flag conflicts between sources.
 - `Not ready for planning`: context is too weak or unclear. List missing inputs and the questions to answer.
 
 Status and a short reason are always required.
+
+## Lane
+
+The lane sizes the rest of the flow. It is `fast` only when all of these hold. Otherwise it is `full`.
+
+- Status is `Ready for planning`.
+- No open questions. No assumption with `needs confirmation: yes`.
+- One repository, one unit or module.
+- Every impacted area has confidence `high`.
+- No likely core change: public contract, integration with another system, data or schema.
+- A similar existing implementation was found.
+- Every acceptance criterion is verifiable as written.
+
+`--fast` or `--full` in the arguments forces the lane. Record `forced by user` as the reason. For a forced `fast`, also name the conditions that do not hold.
 
 ## Rules
 
@@ -89,7 +105,7 @@ Status and a short reason are always required.
 Read `${CLAUDE_PLUGIN_ROOT}/skills/context-discovery/template.md` and use its structure.
 
 1. Choose the directory name: ticket key, else name given by the user, else current branch name. If none applies, ask.
-2. Show a concise summary in chat. Do not print the whole file. Always include: status and reason, key confirmed facts, assumptions, risks, open questions, missing inputs.
+2. Show a concise summary in chat. Do not print the whole file. Always include: status and reason, lane and reason, key confirmed facts, assumptions, risks, open questions, missing inputs. Say the user can change the lane when approving.
 3. Propose the path `.ai/dev/<name>/context-discovery.md`. If the file already exists, say it will be overwritten. Say the user can ask for the full content before approving.
 4. Wait for user approval. Create no directory and write no file before approval.
 5. After approval, create the directory if needed and write the file.

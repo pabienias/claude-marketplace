@@ -18,6 +18,8 @@ Status: draft | approved | approved (auto)
 - Discovery status: Ready for planning | Partially ready
 - Source: `context-discovery.md`
 - Guidelines to follow: <paths or "none">
+- Lane: fast | full
+- Security review: yes | no - <trigger or reason>
 
 ## Core changes
 - <public contract, integration with another system or dependency, data or schema change>
@@ -46,6 +48,8 @@ Status: draft | approved | approved (auto)
 **Tests:** <kinds and level expected: unit, integration, e2e, manual>
 
 **Evidence:** checks | runtime: <what to observe in the running system, each state; for a screen also the viewports and the design reference per state>
+
+**Gate:** yes | no
 
 **Acceptance criteria:**
 - [ ] <testable, specific criterion>

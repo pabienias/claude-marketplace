@@ -2,7 +2,7 @@
 name: auto
 description: Runs the whole sdlc flow for one task with few approvals - context discovery, plan, implement, review and the fix loop - and ends on a draft MR/PR. A written policy replaces most approvals. The human answers discovery questions and the escalations the policy lists.
 when_to_use: Use only when the user explicitly asks to run the whole sdlc flow automatically or end to end, or to resume such a run. Do not use for a single stage; use that stage skill instead.
-argument-hint: "[ticket key | file path | task text | feature name to resume] [extra context, links, files]"
+argument-hint: "[ticket key | file path | task text | feature name to resume] [--fast | --full] [extra context, links, files]"
 allowed-tools: Read, Glob, Grep, Agent, Skill, AskUserQuestion, ToolSearch, WebFetch, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git branch:*)
 disable-model-invocation: true
 ---
@@ -40,6 +40,7 @@ Invoke each stage with the `Skill` tool. Pass `--auto` first, then the name and 
 
 - Create `auto-run.md` from `${CLAUDE_PLUGIN_ROOT}/skills/auto/template.md` after stage 1 fixed the directory name. Until then keep the decisions in memory.
 - Update `Stage` and `State` in `auto-run.md` when a stage starts and ends.
+- Lane: stage 1 sets it and the later stages read it from the documents. Pass `--fast` or `--full` to stage 1 only when the user gave it. Record the lane in `auto-run.md`, and update it when a stage escalates it to `full`.
 - Between stages, say in one line what finished and what starts.
 - A stage that suggests a next step does not decide it. This table does.
 
