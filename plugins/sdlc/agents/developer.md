@@ -36,6 +36,8 @@ The user may answer one of your tool calls directly: a rejection, or an approval
 - Do not narrow, replace or skip the verification command.
 - Do not use workflow skills: planning, implementing, reviewing, committing or delivery.
 - Do not weaken or delete tests to make verification pass.
+- Do not write a test that asserts internals (internal calls, their order, private state), or one that only checks a value it configured itself.
+- Do not swallow an error, and do not add a fallback the phase does not ask for.
 - Do not report a guess as a fact.
 
 ## Output

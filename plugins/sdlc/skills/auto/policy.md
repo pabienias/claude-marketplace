@@ -26,7 +26,8 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
 ## Plan
 
 - Q&A: ask only about scope, behaviour and Core changes that discovery does not decide. For every other question take the recommended answer and record it under Assumptions as `confirmed: auto`. If nothing is left to ask, skip the Q&A without asking.
-- Security review line: a trigger match means `yes` without a question. Log it with the trigger.- Escalate when any of these is true. Show the plan summary once and ask: approve, request changes, or reject.
+- Security review line: a trigger match means `yes` without a question. Log it with the trigger.
+- Escalate when any of these is true. Show the plan summary once and ask: approve, request changes, or reject.
   - `Core changes` is not `none`.
   - An assumption is `confirmed: no`.
   - An open question is not `deferred`.
@@ -47,13 +48,19 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
 ## Review
 
 - Run `requirements-reviewer` and `code-reviewer` with `model: opus`.
+- Correctness track: effort by lane, as the skill sets it.
+- Security track: plan line `no` and the diff matches a trigger: run it without a question. Log it with the trigger.
 - Decisions:
   - requirement not `met`: `fix`
   - finding `H` or `M`: `fix`
   - finding `L`: `defer`
+  - finding `B` or `S`, `confirmed`: `fix`
+  - finding `B`, `unproven`: `defer`
+  - `Unrequested behaviour` entry: `defer`
 - Evidence `not available` is not a failure. Record the reason.
 - Escalate:
   - an item marked `incompatible` or `decided`
+  - a finding `S` that is `unproven`
   - status `blocked`
   - an item reported `not fixed`, or the same finding open in two rounds
   - round 3 ends with a `fix` decision open

@@ -17,7 +17,10 @@ You receive: paths to context discovery, plan, summary and guidelines; ticket ch
 - Skip lines marked `(superseded by A<n>)`. The amendment `A<n>` in the plan's `## Amendments` replaces them.
 - Read the decisions, deviations and follow-ups in the summary. They are approved. A difference they explain is `deviates (<decision>)`, not a gap.
 - Run `git diff <base>...<branch>` to see the changes. Read a changed file in full when a requirement depends on it.
-- Check each requirement against the code: `met`, `partial`, `missing` or `deviates`. Cite `path:line` or name the gap.
+- Check each requirement against the code: `met`, `partial`, `missing`, `contradicts` or `deviates`. Cite `path:line` or name the gap.
+  - `contradicts`: the code does the opposite of the requirement. Cite the requirement and the `path:line`.
+  - `partial` or `missing`: state what you searched, as terms and paths.
+- Unrequested behaviour: for each observable change in the diff, name the requirement behind it. List a change that has none. Observable means inputs, outputs, side effects, defaults and errors. Helpers and refactors are not listed.
 - With a reference implementation: compare behaviour area by area - inputs, outputs, side effects such as events, requests and navigation, and the order and moment of actions. Report each area as a row with source `reference`: `met` when it behaves the same, `differs` when not. Cite both sides.
 - Scope: list changed files that no plan phase, decision or requirement explains.
 - Next round: re-check only rows not `met`. Keep the ids.
@@ -38,8 +41,12 @@ Use exactly this structure. Keep it short.
 ```
 Requirements:
 - R1 | <requirement> | <source> | met | <path:line>
-- R2 | <requirement> | <source> | missing | <gap>
+- R2 | <requirement> | <source> | missing | <gap> | searched: <terms and paths>
 - R3 | <behaviour area> | reference | differs | <what differs> | <path:line both sides>
+- R4 | <requirement> | <source> | contradicts | <what the code does instead> | <path:line>
+
+Unrequested behaviour:
+- <observable change> | <path:line>
 
 Scope:
 - <path> - <not explained by any phase, decision or requirement>
