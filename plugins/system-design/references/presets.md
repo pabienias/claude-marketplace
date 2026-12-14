@@ -2,6 +2,8 @@
 
 A preset fixes the depth of every phase. `brief` proposes one, the user confirms or edits it, and the charter carries the chosen rows as explicit depth lines. Later phases read the charter, never this file.
 
+A preset sets depth only. Whether the design is a new product or an extension of an existing system comes from the charter line `Existing system`, and works with every preset.
+
 ## Table
 
 | | `mvp` | `full` | `decision` |

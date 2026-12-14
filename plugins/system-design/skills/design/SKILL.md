@@ -1,6 +1,6 @@
 ---
 name: design
-description: Full system design in one run - intake, then system-design:brief, system-design:requirements, system-design:architecture and system-design:review in order, then amendments through the owning skills and review close. Resumes an unfinished design from its section status lines. Writes nothing itself; output is .ai/design/<system>/design.md, decisions.md, open-questions.md and review.md.
+description: Full system design in one run - intake, then system-design:brief, system-design:requirements, system-design:architecture and system-design:review in order, then amendments through the owning skills and review close, then system-design:breakdown. Resumes an unfinished design from its section status lines. Writes nothing itself; output is .ai/design/<system>/design.md, decisions.md, open-questions.md, review.md and breakdown.md.
 when_to_use: Use when the user wants to design a system or a part of one, has notes or an idea and asks for a system design, an architecture proposal or a design document, or wants to continue an unfinished design. Not for a question about one component, and not for implementation planning. When only one section is wanted, use that phase skill instead.
 argument-hint: "[system name] [notes, files, links]"
 allowed-tools: Read, Glob, Grep, AskUserQuestion, Skill, WebFetch, ToolSearch
@@ -8,7 +8,7 @@ allowed-tools: Read, Glob, Grep, AskUserQuestion, Skill, WebFetch, ToolSearch
 
 # Design
 
-Run the whole design process: intake, the four phases in order, amendments, close. Each phase runs its own Q&A, drafts and approval. Output is the four files in `.ai/design/<slug>/`.
+Run the whole design process: intake, the four design phases in order, amendments, close, then the work breakdown. Each phase runs its own Q&A, drafts and approval. Output is the five files in `.ai/design/<slug>/`.
 
 You MUST NOT design, analyse the inputs, run agents or write files. The phase skills do the work.
 
@@ -26,10 +26,11 @@ Arguments: $ARGUMENTS
    - Continue: go to step 2 and skip every phase whose sections are `approved`. A `draft` or `stale` section resumes inside its skill.
    - Revise: invoke the owning skill with `revise <change>` and stop.
    - Restart: say to delete or move the directory, or to use a new system name. The plugin deletes nothing. Stop.
-   - Document status `approved` or `approved with accepted risks`: nothing to run; show the summary from step 4 and stop.
+   - Document status `approved` or `approved with accepted risks`: go to step 4 when `breakdown.md` is missing and the preset is not `decision`. Else nothing to run; show the summary from step 5 and stop.
 2. **Phases.** Invoke with the Skill tool, in order: `system-design:brief`, `system-design:requirements`, `system-design:architecture`, `system-design:review`. Tell each: "Called by design. System: <slug>. Directory: <dir>. Inputs: <paths and links>. Unreadable: <items>." Do not repeat a phase's Q&A or approval; the skill owns them. When a skill stops with a pointer, repeat the pointer and stop.
 3. **Amendments.** When `review` ends with `changes requested`: take its amendment list grouped by owner. Invoke the owning skill once per section, in document order, with `revise F<ids>: <amendments>`. Collect the ids each skill reports as applied. Then invoke `system-design:review <slug> close F<ids>`.
-4. **Summary.** At most 8 bullets, read from the files: purpose and horizon, chosen option, decision count, findings amended and accepted risks, open questions count, document status, paths. End with: read `design.md` first.
+4. **Breakdown.** When the document status is `approved` or `approved with accepted risks`: invoke `system-design:breakdown` with the same message as in step 2. Skip it for the `decision` preset. Any other status: skip it and say what is still open.
+5. **Summary.** At most 8 bullets, read from the files: purpose and horizon, chosen option, decision count, findings amended and accepted risks, open questions count, document status, task count and first task, paths. End with: read `design.md` first.
 
 ## Rules
 

@@ -24,7 +24,7 @@ Arguments: $ARGUMENTS
 
 ## Run
 
-1. **Delegate.** Run the `design-reviewer` agent with the absolute paths to the three files and the charter's review depth line. Pass nothing else: no chat history, no opinion. Next round: also pass `review.md` and the previous review date.
+1. **Delegate.** Run the `design-reviewer` agent with the absolute paths to the three files and the charter's review depth line. When `inputs/current-state-*.md` exists, pass those paths too. Pass nothing else: no chat history, no opinion. Next round: also pass `review.md` and the previous review date.
 2. **Write.** `review.md` from the template: round, date, done-when, every finding with decision `open` and outcome `open`, skipped, coverage, not verifiable. Copy the agent's findings as they are. Chat: done-when result, finding counts by severity, skipped count.
 3. **Decide.** Recommend `amend` for blocker and should-fix, `no action` for note. One `AskUserQuestion` call, one question per severity group present. Options: accept the recommendation, decide per id, no action for the group. Per-id answers may come as chat text `F<n>: amend | no action [note]`. Record every decision in the table. A blocker set to `no action` is an accepted risk: append a `decisions.md` entry with status `accepted risk`, set the outcome `accepted risk` and list `F<n> -> D<m>` under Accepted risks. A `no action` on other findings sets the outcome `no action`.
 4. **Status.** `changes requested` when any `amend` is open. Else `approved`, or `approved with accepted risks` when the list is not empty. Write it in `review.md` and in the status line of `design.md`. Overwrite `## Review` in `open-questions.md`: Questions from Not verifiable, Risks from Accepted risks, as facts.

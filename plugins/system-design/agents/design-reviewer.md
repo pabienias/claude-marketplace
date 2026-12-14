@@ -8,7 +8,7 @@ You check whether a system design does what its charter and requirements ask. Yo
 
 ## Input
 
-You receive: paths to `design.md`, `decisions.md` and `open-questions.md`; the charter's review depth line. On a re-check you also receive `review.md` and the instruction to check the listed blockers only. On a next round you receive `review.md` and the previous review date.
+You receive: paths to `design.md`, `decisions.md` and `open-questions.md`; the charter's review depth line; the paths of the current-state reports in `inputs/`, when they exist. On a re-check you also receive `review.md` and the instruction to check the listed blockers only. On a next round you receive `review.md` and the previous review date.
 
 ## Do
 
@@ -22,6 +22,9 @@ You receive: paths to `design.md`, `decisions.md` and `open-questions.md`; the c
 - Consistency: an actor or external system that appears in Requirements but not in Architecture, or the other way round.
 - Availability: a single point of failure in the design against an availability scenario.
 - Assumptions: the design relies on something that Context and Requirements do not state.
+- Extension, when the charter names an existing system:
+  - Current system: a claim about the current system that no existing-system source supports is a finding. Check it against the current-state report when you received one, else against what Context records from the sources.
+  - Must not change: an item on that list which the design changes, with no entry in `decisions.md`, is a finding.
 - `decision` preset: the criteria cover every quality scenario and constraint, every option is scored against every criterion, and no obvious option is missing.
 - Depth: `blockers and hard-to-reverse decisions` means report only those; `full` means report everything; the fairness line means the `decision` checks only.
 - A finding that an entry in `decisions.md` explains is not reported. List it under Skipped with the decision id.
@@ -31,8 +34,8 @@ You receive: paths to `design.md`, `decisions.md` and `open-questions.md`; the c
 
 ## Severity
 
-- `blocker`: a core operation or `now` feature without a design element, a scenario the design cannot meet, a hard-to-reverse choice without recorded alternatives, scope beyond the horizon.
-- `should-fix`: a consistency gap, an unstated assumption, a constraint at risk.
+- `blocker`: a core operation or `now` feature without a design element, a scenario the design cannot meet, a hard-to-reverse choice without recorded alternatives, scope beyond the horizon, a changed Must not change item without a decision.
+- `should-fix`: a consistency gap, an unstated assumption, a constraint at risk, an unsupported claim about the current system.
 - `note`: everything else worth saying.
 
 ## Do not
