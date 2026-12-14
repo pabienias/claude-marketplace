@@ -78,6 +78,8 @@ _Status: not started_
 - <team | budget | deadline | compliance | existing system | mandated technology> - <constraint>
 ### Out of scope
 - <item> - confirmed by <source | user>
+### Must not change
+- <extension only: existing behaviour the extension leaves as it is> (<source>) | none - new product
 ### Context diagram
 ```mermaid
 flowchart LR
@@ -113,8 +115,13 @@ sequenceDiagram
 ### Deferred
 | Item | Horizon | Why safe to defer |
 |---|---|---|
-### Fit with the existing system
-- <only when the charter names an existing system: what is reused, what changes, path from the current state>
+### Change to the existing system
+- <extension only; `none - new product` otherwise>
+- Affected parts: <part, down to module> - <what changes> (<source>)
+- Contracts and data: <contract or data that changes> - <how>
+- Migration: <what moves or is converted, and how>
+- Compatibility: <existing consumer or data> - <how it keeps working>
+- Rollout order: <step 1, step 2, ...>
 
 <!-- section: next-steps -->
 ## Next steps

@@ -34,7 +34,8 @@ Arguments: $ARGUMENTS
    - Quality scenarios: `<quality>: when <stimulus>, <response> within <measure>`. Check performance, scalability, availability, consistency, security, privacy, observability, cost. Every number is a proposal marked `(assumed)` until confirmed.
    - Constraints: team, budget, deadline, compliance, existing system, mandated technology. From sources only.
    - Out of scope: items confirmed by a source or the user.
-3. **Q&A.** Rounds as the charter says. One `AskUserQuestion` call per round, up to 4 questions, each with a recommended answer and reason. Ask in this order: core operations, horizon per feature where sources are silent, numbers in quality scenarios, constraints, open conflicts from Context, Brief open questions this phase can settle. A confirmed number loses its `(assumed)` tag. "I don't know" keeps the tag and becomes an open question.
+   - Extension, when the charter names an existing system: cover the extension only - its actors, operations and features, not the system as a whole. Add Must not change: existing behaviour the extension must leave as it is, each with its source.
+3. **Q&A.** Ask a question only when its answer does not depend on another question still open in the same round; a dependent question waits for the next round. Do not ask what a source answers: use the answer and cite the source. Rounds as the charter says. One `AskUserQuestion` call per round, up to 4 questions, each with a recommended answer and reason. Ask in this order: core operations, horizon per feature where sources are silent, numbers in quality scenarios, constraints, open conflicts from Context, Brief open questions this phase can settle. A confirmed number loses its `(assumed)` tag. "I don't know" keeps the tag and becomes an open question.
 4. **Draft.** After the first round, replace the text between the `requirements` marker and the `architecture` marker with the section, `_Status: draft_`. Update it after every round.
 5. **Diagram.** Context diagram: actors, the system, external systems. Mermaid flowchart, at most 12 nodes, labels are names only. Skip for `decision`.
 6. **Approve.** Show the section. Wait. If the user asks for changes, apply them and show again; after the second rejection ask one open question about what is missing, then continue. Approval sets `_Status: approved <date>_` and the document status `in progress`.
@@ -43,7 +44,7 @@ Arguments: $ARGUMENTS
 
 ## Revise
 
-`revise <change>`: read the section, apply the change, show it, wait for approval, replace only the Requirements section and set it `approved <date>`. Set Architecture, Summary and Next steps to `_Status: stale_` and the document status to `in progress`. Say that `system-design:architecture <slug> revise` is needed and that any review is outdated.
+`revise <change>`: read the section, apply the change, show it, wait for approval, replace only the Requirements section and set it `approved <date>`. Set Architecture, Summary and Next steps to `_Status: stale_` and the document status to `in progress`. Say that `system-design:architecture <slug> revise` is needed and that any review is outdated. A change that comes from a finished task of the breakdown gets a `decisions.md` entry. When `breakdown.md` exists, say to run `system-design:breakdown <slug> next` once the design is approved again.
 
 ## Go back
 
