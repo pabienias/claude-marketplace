@@ -33,6 +33,7 @@ Structure of `context-discovery.md`. Keep every section. Write `none` if empty. 
 - Status: Ready for planning | Partially ready | Not ready for planning
 - Reason: <one sentence>
 - Missing inputs: <list or none>
+- Lane: fast | full - <one-line reason>
 
 ## References
 - [1] <type: ticket | doc | link | file | repository | user answer> - <key, URL, `path:line` or "User, chat"> (mark unreadable ones)

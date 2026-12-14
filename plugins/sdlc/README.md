@@ -13,9 +13,9 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 
 | Component | Type | Purpose |
 |---|---|---|
-| `sdlc:context-discovery` | skill | Gathers task context, sets a planning readiness status, writes `.ai/dev/<name>/context-discovery.md` after approval. Does not plan. |
-| `sdlc:plan` | skill | Reads `context-discovery.md`, honours its readiness status, runs a short Q&A, writes `.ai/dev/<name>/implementation-plan.md` as a draft, shows a short summary and marks the plan approved on approval. Does not code. |
-| `sdlc:implement` | skill | Reads `implementation-plan.md` (refuses a `draft` plan), or the fix batches of `implementation-review.md`, runs a readiness gate and a short Q&A, implements phase by phase with the `developer` and `verifier` agents, commits one phase at a time after approval, writes `.ai/dev/<name>/implementation-summary.md`. Does not plan or review. |
+| `sdlc:context-discovery` | skill | Gathers task context, sets a planning readiness status and a lane (`fast` or `full`), writes `.ai/dev/<name>/context-discovery.md` after approval. Does not plan. |
+| `sdlc:plan` | skill | Reads `context-discovery.md`, honours its readiness status, runs a short Q&A, sets a gate per phase and the security review line, checks the draft in a pre-flight, writes `.ai/dev/<name>/implementation-plan.md` as a draft, shows a short summary and marks the plan approved on approval. Does not code. |
+| `sdlc:implement` | skill | Reads `implementation-plan.md` (refuses a `draft` plan), or the fix batches of `implementation-review.md`, runs a readiness gate and a short Q&A, implements phase by phase with the `developer` and `verifier` agents, commits one phase at a time, after approval where the phase is gated, writes `.ai/dev/<name>/implementation-summary.md`. Does not plan or review. |
 | `sdlc:amend` | skill | Adds a requirement change to the documents of a task that already has a plan. Keeps all existing text, marks the lines the change replaces `(superseded by A<n>)`, adds new phases for `implement` and lists the ticket and MR/PR follow-ups. Does not code. |
 | `sdlc:review` | skill | Reads the summary, plan and discovery, reviews the finished implementation with the `requirements-reviewer` and `code-reviewer` agents, and the `runtime-verifier` agent when the plan asks for `runtime` evidence, collects decisions per finding, writes `.ai/dev/<name>/implementation-review.md` with fix batches for `implement`. Does not change code. |
 | `sdlc:submit` | skill | Drafts the MR/PR title and description from the branch diff and the sdlc artifacts, shows them for approval, then pushes the branch and creates the MR/PR. Platform agnostic. Does not change code. |
@@ -29,7 +29,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 
 ## Permissions
 
-Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation.
+Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation. An ungated phase commits without a question from the skill; your permission settings still apply to the commit itself.
 
 For an unattended `sdlc:auto` run, also allow the push and the MR/PR creation command of your platform. The `runtime-verifier` runs the project's own start commands; allow those per project.
 
@@ -38,6 +38,12 @@ For an unattended `sdlc:auto` run, also allow the push and the MR/PR creation co
 Manual: `context-discovery` → `plan` → `implement` → `review` → `implement` (fix batches) → `review` … until the review status is `approved` → `submit`.
 
 Requirement change after planning: `amend` → `implement` → `review` → `submit`.
+
+Lane: `context-discovery` sets `fast` for a small, well-understood task in one module with no core change, and `full` otherwise. Force it with `--fast` or `--full`. In the `fast` lane the plan has at most 2 phases and no Q&A, and no phase is gated. A plan that outgrows it becomes `full`.
+
+Gates: the plan marks a phase `Gate: yes` when it touches a core change, changes a screen, or rests on an assumption taken automatically. `implement` asks for approval before the commit of a gated phase only. At setup you can gate every phase or none.
+
+Security review: `plan` checks the scope against `references/security-triggers.md`, asks on a match and records the answer in the plan.
 
 Auto: `sdlc:auto <task>` runs the same stages. You answer the discovery questions. After that it asks only what `skills/auto/policy.md` lists as an escalation, for example a plan with core changes or a finding that conflicts with a project convention. It stops on a draft MR/PR with the state `Ready`, `Waiting` or `Blocked`.
 

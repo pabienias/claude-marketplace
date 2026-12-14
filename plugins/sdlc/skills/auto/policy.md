@@ -5,34 +5,39 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
 ## Rules
 
 - Decide by this policy. Ask the human only for an escalation listed here. Ask with `AskUserQuestion`.
-- Record every decision the policy makes in `.ai/dev/<name>/auto-run.md` as `<stage> - auto: <decision> (<rule>)`. Record every escalation with its answer.
+- Record every decision the policy makes in `.ai/dev/<name>/auto-run.md` as `<stage> - auto: <decision> (<rule>) - if wrong: <what breaks>`. Record every escalation with its answer.
 - Never drop an item silently. `no action` is a human-only decision.
 - Never merge. Never push to the target branch.
 - A case this policy does not cover is an escalation.
+- Always escalate, in any stage, before:
+  - a destructive action
+  - a security-sensitive change the plan does not name
+  - a side effect outside the repository, other than the push and the draft MR/PR of Submit
 - Do not ask whether to go on to the next stage. `sdlc:auto` decides that.
 
 ## Context discovery
 
 - Ask every question the skill asks. This stage is where the human gives context.
 - Write the file without approval.
+- Lane: take the lane the skill sets. Log it with its reason.
 - Escalate: none beyond the questions.
 - `Not ready for planning` stops the run.
 
 ## Plan
 
 - Q&A: ask only about scope, behaviour and Core changes that discovery does not decide. For every other question take the recommended answer and record it under Assumptions as `confirmed: auto`. If nothing is left to ask, skip the Q&A without asking.
-- Escalate when any of these is true. Show the plan summary once and ask: approve, request changes, or reject.
+- Security review line: a trigger match means `yes` without a question. Log it with the trigger.- Escalate when any of these is true. Show the plan summary once and ask: approve, request changes, or reject.
   - `Core changes` is not `none`.
   - An assumption is `confirmed: no`.
   - An open question is not `deferred`.
   - A plan file already exists.
+  - The plan has more than 5 phases. Offer the split.
 - Otherwise set `Status: approved (auto)`.
 
 ## Implement
 
 - Setup: show it in one message. Do not wait for approval.
-- Phase start: do not ask.
-- Verifier `pass`: commit with the proposed message. Do not ask.
+- Gates: none. Verifier `pass`: commit with the proposed message. Do not ask.
 - Escalate:
   - the working tree is not clean
   - no verification command is found

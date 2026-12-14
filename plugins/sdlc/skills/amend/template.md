@@ -26,6 +26,8 @@ Add `[r]` to References, numbered after the last one, in the format of the disco
   - Core changes: <or none>
   - Assumptions: <or none>
   - Risks: <or none>
+  - Lane: unchanged | fast -> full
+  - Security review: unchanged | yes - <trigger>
   - Branch: <the task branch, or a new one when it is merged>
 ```
 

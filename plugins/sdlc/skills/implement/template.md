@@ -9,6 +9,8 @@ Structure of `implementation-summary.md`. Keep every section. Write `none` if em
 - Branch: `<branch>`
 - Verification: `<command>`
 - Status: in progress | done
+- Lane: fast | full | fast -> full (<where it escalated: plan or amendment>)
+- Gates: as planned | every phase | none
 
 ## Decisions
 - <decision from Q&A, a blocked phase or user feedback> - <reason>
