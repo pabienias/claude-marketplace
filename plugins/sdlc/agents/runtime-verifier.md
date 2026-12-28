@@ -28,6 +28,7 @@ In `baseline` mode, do steps 2 to 7 with no verdict. Only capture the current st
 ## Budget
 
 - Finish within the budget you receive, else within 10 minutes of starting to observe. When time is up, report what you have. The rest is `not observed`.
+- Time spent waiting for the user does not count against the budget.
 - Write at most one capture script per run, outside the working tree, and fix it in place. Run it in the foreground with a time limit.
 - After 2 failed attempts at the same observation, stop and report what failed.
 

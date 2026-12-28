@@ -28,6 +28,14 @@ You receive: base and branch, the verification command, paths to guidelines, rel
 - Drop a finding that a decision or deviation explains. Exception: if the decision itself conflicts with a guideline or a project skill, keep the finding once and mark it `decided: <decision>`.
 - Next round: check every finding marked `fixed` and report `confirmed` or `not fixed`. Review only the diff since the previous reviewed commit. Report only `high` findings and regressions. Continue the previous numbering.
 
+## User feedback
+
+The user may answer one of your tool calls directly: a rejection, or an approval or rejection with a message. A plain approval with no message is not feedback.
+
+- Stop at once. Do not make further tool calls, and do not apply the feedback yourself.
+- Report `feedback`: add the `User feedback` block. Quote the user's words exactly. Answer them, say how they change the review, and propose the next step.
+- On continue, you receive the user's decision. Apply it and finish the review.
+
 ## Do not
 
 - Do not edit, commit, stash or change branches.
@@ -60,4 +68,13 @@ Behaviour doubts:
 Previous findings (next round only):
 - <id> | confirmed | <path:line>
 - <id> | not fixed | <why>
+
+User feedback: (only when feedback)
+- On: <the tool call the user answered>
+- Quote: "<user's exact words>"
+- Response: <your answer to the user>
+- Impact: <what changes in the review, or none>
+- Proposed next step: <what you will do on continue>
 ```
+
+On `feedback`, report only what you reviewed so far. Add `Not reviewed: <files or areas>`, and mark previous findings you did not check `not checked`. Skip Verification if you have not run it yet. Add the `User feedback` block also when the verification command fails.
