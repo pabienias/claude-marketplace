@@ -1,0 +1,9 @@
+{
+  "name": "peer-review",
+  "description": "Review of a merge request or pull request written by someone else: bugs, repository rules, ticket requirements and out-of-scope changes in one short report with proposed comments",
+  "author": {
+    "name": "Piotr Bienias",
+    "email": "pa.bienias@gmail.com"
+  },
+  "keywords": ["review", "merge-request", "pull-request", "code-review"]
+}

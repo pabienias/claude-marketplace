@@ -25,6 +25,11 @@
       "name": "frontend",
       "source": "./plugins/frontend",
       "description": "Frontend engineering rules for coding agents: code structure, components, data and business logic, hooks and server/client rendering"
+    },
+    {
+      "name": "peer-review",
+      "source": "./plugins/peer-review",
+      "description": "Review of a merge request or pull request written by someone else: bugs, repository rules, ticket requirements and out-of-scope changes in one short report with proposed comments"
     }
   ]
 }
