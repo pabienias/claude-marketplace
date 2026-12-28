@@ -43,7 +43,7 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
 - Escalate:
   - the working tree is not clean
   - no verification command is found
-  - a `blocked` or `feedback` report, or any question in a developer report
+  - a `blocked` report, a `feedback` report from any agent, or any question in a developer report
   - verifier `fail` after 2 fix rounds
 
 ## Review
@@ -63,6 +63,7 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
   - an item marked `incompatible` or `decided`
   - a finding `S` that is `unproven`
   - status `blocked`
+  - a `feedback` report from any agent
   - an item reported `not fixed`, or the same finding open in two rounds
   - round 3 ends with a `fix` decision open
 

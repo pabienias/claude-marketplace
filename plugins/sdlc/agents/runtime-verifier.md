@@ -44,6 +44,15 @@ Only when an observation is a screen in a browser.
   - If the page stops responding, reload it once. After 2 hangs, stop and mark the rest `not observed`.
   - Never use a wait action as a sleep.
 
+## User feedback
+
+The user may answer one of your tool calls directly: a rejection, or an approval or rejection with a message. A plain approval with no message is not feedback.
+
+- Stop at once. Do not observe further, and do not apply the feedback yet.
+- The only tool calls still allowed are those of Clean up. Never retry a call the user rejected, and keep running what the user says to keep. Name it under `Left running`.
+- Report `feedback`: add the `User feedback` block. Quote the user's words exactly. Answer them, say how they change the observations, and propose the next step.
+- On continue, you receive the user's decision. Apply it. Start again what you need.
+
 ## Do not
 
 - Do not edit source files, commit, stash or change branches.
@@ -80,4 +89,13 @@ Left running: none | <what and why>
 
 To fix the setup: (only when not available)
 - <what is missing>
+
+User feedback: (only when feedback)
+- On: <the tool call the user answered>
+- Quote: "<user's exact words>"
+- Response: <your answer to the user>
+- Impact: <what changes in the observations, or none>
+- Proposed next step: <what you will do on continue>
 ```
+
+On `feedback`, the rest of the report covers what you observed so far. The other items are `not observed`.

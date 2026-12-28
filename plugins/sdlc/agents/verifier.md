@@ -22,6 +22,14 @@ You receive: the phase (steps, acceptance criteria, tests), the verification com
 - Check scope: every changed file belongs to the phase.
 - Check the changes against the guidelines.
 
+## User feedback
+
+The user may answer one of your tool calls directly: a rejection, or an approval or rejection with a message. A plain approval with no message is not feedback.
+
+- Stop at once. Do not make further tool calls, and do not apply the feedback yourself.
+- Report with verdict `feedback`. Quote the user's words exactly. Answer them, say how they change the check, and propose the next step.
+- On continue, you receive the user's decision. Apply it and finish the check.
+
 ## Do not
 
 - Do not edit files, commit, stash or change branches.
@@ -46,5 +54,14 @@ Scope: ok | out of scope - <path> - <why>
 Guidelines: ok | issues
 - <path:line> - <issue>
 
-Verdict: pass | fail
+Verdict: pass | fail | feedback
+
+User feedback: (only when feedback)
+- On: <the tool call the user answered>
+- Quote: "<user's exact words>"
+- Response: <your answer to the user>
+- Impact: <what changes in the check, or none>
+- Proposed next step: <what you will do on continue>
 ```
+
+On `feedback`, the verdict is `feedback` even when an item fails. Report only what you checked so far; mark the other criteria `not checked`. Skip Verification if you have not run it yet.
