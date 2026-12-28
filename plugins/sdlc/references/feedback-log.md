@@ -11,10 +11,16 @@
 
 ## Who writes and when
 
-- Only the running skill writes. An agent reports `feedback` and the calling skill writes the entry.
+- Only the running skill writes. An agent reports `feedback` and the calling skill writes the entry. The exception is `Outside a stage`.
 - One entry per rejection or correction.
 - Append it once you have acted on the feedback, before your next question or the end of the turn.
 - While no task directory exists, keep the entries in memory and write them with the first file.
+
+## Outside a stage
+
+- A prompt that corrects sdlc work while no stage skill runs: you write the entry, with `Trigger: free-text, outside stage`.
+- `Stage` and `Target` name the stage whose output is corrected.
+- If you change code for it outside `sdlc:implement`, say so in `Resolution`.
 
 ## Entry format
 

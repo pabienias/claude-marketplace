@@ -29,7 +29,8 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:security-reviewer` | agent | Calls the built-in security review on the branch and returns its findings. Used by `review`. Does not edit. |
 | `sdlc:refuter` | agent | Tries to disprove each correctness and security finding from the code. Returns `confirmed`, `refuted` or `unproven` with evidence. Used by `review`. Does not edit. |
 | `references/security-triggers.md` | reference | The kinds of change that call for a security review. Read by `plan` and `review`. |
-| `references/feedback-log.md` | reference | What counts as feedback, who logs it and the entry format of `feedback.md`. Read by the stage skills. |
+| `references/feedback-log.md` | reference | What counts as feedback, who logs it and the entry format of `feedback.md`. Read by the stage skills, and after the reminder of the hook. |
+| `hooks/feedback-reminder.sh` | hook (`UserPromptSubmit`) | On a task branch, reminds the agent to log a prompt that corrects sdlc work. Registered in `hooks/hooks.json`. Read-only. Never blocks a prompt. |
 
 ## Permissions
 
@@ -60,6 +61,10 @@ Each plan phase states its evidence: `checks` (verification command and tests) o
 ## Feedback
 
 When you reject or correct something a stage produced, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`.
+
+A correction typed after a stage finished, or in a new session, is covered by a hook. It fires on each prompt you submit while the current branch is named, in backticks, in an `implementation-plan.md` or `implementation-summary.md` under `.ai/dev/`. It never fires on `main` or `master`. It adds one line of context per typed prompt, and the agent decides whether the prompt is feedback.
+
+A single plugin hook cannot be turned off while the plugin stays enabled. Either disable the plugin, or set `disableAllHooks` in your settings, which turns off every hook.
 
 ## Models
 
