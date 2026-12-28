@@ -1,0 +1,40 @@
+# Feedback log
+
+`feedback.md` in the task directory records what the user rejected or corrected in sdlc work. Read by every stage skill.
+
+## What counts
+
+- Feedback: a rejection, a change request, or a correction of something a stage produced.
+- Not feedback: a plain approval, picking an offered option, or a new requirement (that is `sdlc:amend`).
+- An option that rejects, asks for changes or overrules a recommendation is feedback.
+- Judge by meaning, not by keywords. Any language.
+
+## Who writes and when
+
+- Only the running skill writes. An agent reports `feedback` and the calling skill writes the entry.
+- One entry per rejection or correction.
+- Append it once you have acted on the feedback, before your next question or the end of the turn.
+- While no task directory exists, keep the entries in memory and write them with the first file.
+
+## Entry format
+
+```md
+## F<n>
+- Date: <date>
+- Stage: <stage> / <phase, batch or step>
+- Target: <skill, agent or artifact the feedback is about>
+- Trigger: request changes | reject | tool-call feedback | overrule | missed finding | free-text | free-text, outside stage
+- Rejected: <one line: what was proposed or done>
+- Quote: "<user's exact words>"
+- Resolution: <what was done instead, or open>
+```
+
+- `Stage`: the skill name without `sdlc:`.
+- `Target`: a name and its kind, such as `plan skill` or `developer agent`, or a file name.
+- `Quote`: the user's words. When they only picked an option, its label.
+
+## Rules
+
+- Append only. Never edit or delete an entry. Ids never change. A new entry takes the next number.
+- Record, do not judge. No cause, no proposal.
+- Logging never adds a question and never changes what you do next.

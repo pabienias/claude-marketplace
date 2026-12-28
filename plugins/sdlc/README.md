@@ -29,10 +29,11 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:security-reviewer` | agent | Calls the built-in security review on the branch and returns its findings. Used by `review`. Does not edit. |
 | `sdlc:refuter` | agent | Tries to disprove each correctness and security finding from the code. Returns `confirmed`, `refuted` or `unproven` with evidence. Used by `review`. Does not edit. |
 | `references/security-triggers.md` | reference | The kinds of change that call for a security review. Read by `plan` and `review`. |
+| `references/feedback-log.md` | reference | What counts as feedback, who logs it and the entry format of `feedback.md`. Read by the stage skills. |
 
 ## Permissions
 
-Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary and review files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation. An ungated phase commits without a question from the skill; your permission settings still apply to the commit itself. `review` pre-approves the `Skill` tool to call the built-in code review and security review.
+Skills pre-approve read-only tools only. File writes, branch changes and commits follow your own permission settings and prompt as usual. Subagents inherit those settings. To reduce prompts in `plan`, `amend`, `implement` and `review`, allow `Edit(.ai/dev/**)` (covers writing new files too) for plan, summary, review and `feedback.md` files, and `Bash(git add:*)` and `Bash(git commit:*)` for the per-phase commit. `submit` prompts for the push and the MR/PR creation. An ungated phase commits without a question from the skill; your permission settings still apply to the commit itself. `review` pre-approves the `Skill` tool to call the built-in code review and security review.
 
 For an unattended `sdlc:auto` run, also allow the push and the MR/PR creation command of your platform. The `runtime-verifier` runs the project's own start commands; allow those per project.
 
@@ -55,6 +56,10 @@ Auto: `sdlc:auto <task>` runs the same stages. You answer the discovery question
 ## Evidence
 
 Each plan phase states its evidence: `checks` (verification command and tests) or `runtime: <what to observe>`. For `runtime`, `review` runs the `runtime-verifier`, unless earlier evidence already covers the reviewed code. The agent may write one capture script outside the working tree to drive a headless browser that is already installed. It never installs tools. The review and the MR/PR description state the level reached: `checks only`, `runtime`, `runtime with captures` or `not available: <reason>`. A missing local setup gives `not available`, not a failed review.
+
+## Feedback
+
+When you reject or correct something a stage produced, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`.
 
 ## Models
 

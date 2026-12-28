@@ -99,6 +99,7 @@ The lane sizes the rest of the flow. It is `fast` only when all of these hold. O
 - Repository signals are supporting evidence only.
 - Be technology and framework agnostic. Do not add tech-specific advice.
 - Keep it short. Bullets. No narrative. Add a diagram only if it clarifies something text cannot.
+- Free-text feedback during this stage is logged the same way as the corrections in Output. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 
 ## Output
 
@@ -107,9 +108,9 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/context-discovery/template.md` and use its st
 1. Choose the directory name: ticket key, else name given by the user, else current branch name. If none applies, ask.
 2. Show a concise summary in chat. Do not print the whole file. Always include: status and reason, lane and reason, key confirmed facts, assumptions, risks, open questions, missing inputs. Say the user can change the lane when approving.
 3. Propose the path `.ai/dev/<name>/context-discovery.md`. If the file already exists, say it will be overwritten. Say the user can ask for the full content before approving.
-4. Wait for user approval. Create no directory and write no file before approval.
-5. After approval, create the directory if needed and write the file.
-6. If the user declines, keep the summary in chat only.
+4. Wait for user approval. Create no directory and do not write the discovery file before approval. Log each correction of the summary, of a recorded fact or of the lane, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`. Hold the entries until the user approves or declines.
+5. After approval, create the directory if needed and write the file, and the held entries to `feedback.md`.
+6. If the user declines, keep the summary in chat only. Write only `.ai/dev/<name>/feedback.md`, with the decline as an entry, and say so in one line.
 
 ## Auto mode
 

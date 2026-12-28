@@ -38,7 +38,7 @@ Invoke each stage with the `Skill` tool. Pass `--auto` first, then the name and 
 | 4 | `sdlc:review` | review status `approved` or `approved with follow-ups` | `changes requested`: run stage 3 on `implementation-review.md`, then stage 4 again |
 | 5 | `sdlc:submit` | a draft MR/PR exists | stop: `Waiting`, with the final text |
 
-- Create `auto-run.md` from `${CLAUDE_PLUGIN_ROOT}/skills/auto/template.md` after stage 1 fixed the directory name. Until then keep the decisions in memory.
+- Create `auto-run.md` from `${CLAUDE_PLUGIN_ROOT}/skills/auto/template.md` after stage 1 fixed the directory name. Until then keep the decisions and feedback entries in memory.
 - Update `Stage` and `State` in `auto-run.md` when a stage starts and ends.
 - Lane: stage 1 sets it and the later stages read it from the documents. Pass `--fast` or `--full` to stage 1 only when the user gave it. Record the lane in `auto-run.md`, and update it when a stage escalates it to `full`.
 - Between stages, say in one line what finished and what starts.
@@ -49,6 +49,7 @@ Invoke each stage with the `Skill` tool. Pass `--auto` first, then the name and 
 - A stage asks the human only what the policy lists for it. Record the question and the answer in `auto-run.md`.
 - While a question is open, set `State: waiting`.
 - If the human says stop, record it under Stops and finish with the message below.
+- Log a stop, and a correction of an auto decision, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 
 ## Limits
 
@@ -94,4 +95,5 @@ Needs you: (only when Waiting or Blocked)
 - The policy file is the only source of auto decisions. Do not add rules of your own.
 - Keep your own context small. Read the status lines and summaries of the artifacts, not whole agent reports.
 - Every question goes through `AskUserQuestion`.
+- Free-text feedback during the run is logged the same way. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 - Short messages. Facts only. No narration.

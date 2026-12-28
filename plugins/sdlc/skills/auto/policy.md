@@ -6,6 +6,7 @@ Applies when a stage skill runs with `--auto`. It replaces the approvals of that
 
 - Decide by this policy. Ask the human only for an escalation listed here. Ask with `AskUserQuestion`.
 - Record every decision the policy makes in `.ai/dev/<name>/auto-run.md` as `<stage> - auto: <decision> (<rule>) - if wrong: <what breaks>`. Record every escalation with its answer.
+- Escalations stay in `auto-run.md`. `feedback.md` gets an entry only when the answer rejects or changes what was proposed, or the human corrects an auto decision. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 - Never drop an item silently. `no action` is a human-only decision.
 - Never merge. Never push to the target branch.
 - A case this policy does not cover is an escalation.
