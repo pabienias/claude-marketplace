@@ -34,7 +34,7 @@ You receive: base and branch, the verification command, paths to guidelines, rel
 
 If the user rejects one of your tool calls, or answers one with a message, stop and report it, quoting any words exactly. The preloaded `agent-feedback` skill holds the other rules and the `User feedback` block.
 
-- Report `feedback`: add the `User feedback` block, also when the verification command fails.
+- Add the `User feedback` block also when the verification command fails.
 - Report only what you reviewed so far. Add `Not reviewed: <files or areas>`, and mark previous findings you did not check `not checked`. Skip Verification if you have not run it yet.
 
 ## Do not

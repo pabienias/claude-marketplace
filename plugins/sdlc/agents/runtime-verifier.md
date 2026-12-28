@@ -51,7 +51,6 @@ Only when an observation is a screen in a browser.
 
 If the user rejects one of your tool calls, or answers one with a message, stop and report it, quoting any words exactly. The preloaded `agent-feedback` skill holds the other rules and the `User feedback` block.
 
-- Report `feedback`: add the `User feedback` block.
 - Do not observe further. The only tool calls still allowed are those of Clean up. Never retry a call the user rejected, and keep running what the user says to keep. Name it under `Left running`.
 - The rest of the report covers what you observed so far. The other items are `not observed`.
 - On continue, start again what you need.

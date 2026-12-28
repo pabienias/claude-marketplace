@@ -31,7 +31,6 @@ You receive: paths to context discovery, plan, summary and guidelines; ticket ch
 
 If the user rejects one of your tool calls, or answers one with a message, stop and report it, quoting any words exactly. The preloaded `agent-feedback` skill holds the other rules and the `User feedback` block.
 
-- Report `feedback`: add the `User feedback` block.
 - Report only what you checked so far; mark the other requirements `not checked`.
 
 ## Do not

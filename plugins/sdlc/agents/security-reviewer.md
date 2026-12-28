@@ -27,7 +27,7 @@ If the user rejects one of your tool calls, or answers one with a message, stop 
 
 - This also covers an answer to the call of `security-review`. After it, do not make the tool calls the loaded review asks for either.
 - A call the user rejected is feedback, not `not available`.
-- Report `feedback`: add the `User feedback` block, also when the review is `not available`.
+- Add the `User feedback` block also when the review is `not available`.
 - Report only what you reviewed so far. If the review is not finished, skip the `Security review` and `Base` lines and write `not reviewed` under Findings, after any finding you already have.
 
 ## Do not

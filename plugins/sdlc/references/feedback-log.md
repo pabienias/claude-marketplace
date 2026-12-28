@@ -6,8 +6,8 @@
 
 - Feedback: a rejection, a change request, or a correction of something a stage produced.
 - A stop at an approval is feedback.
-- Not feedback: a plain approval, picking an offered option, or a new requirement (that is `sdlc:amend`).
-- An option that rejects, asks for changes or overrules a recommendation is feedback.
+- Not feedback: a plain approval, or a new requirement (that is `sdlc:amend`).
+- Picking an offered option is not feedback, unless it rejects, asks for changes or overrules a recommendation.
 - Judge by meaning, not by keywords. Any language.
 
 ## Who writes and when
