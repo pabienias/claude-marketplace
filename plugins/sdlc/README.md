@@ -66,6 +66,18 @@ A correction typed after a stage finished, or in a new session, is covered by a 
 
 A single plugin hook cannot be turned off while the plugin stays enabled. Either disable the plugin, or set `disableAllHooks` in your settings, which turns off every hook.
 
+## Evals
+
+Cases in `evals/`: `correction`, `correction-no-keywords`, `not-feedback`, `no-task`. Each builds a small fixture repo with `scaffold.sh`. Run from the marketplace root:
+
+```
+claude plugin eval ./plugins/sdlc --model sonnet --scaffold --allow-tools Edit Write --no-publish --max-cost-usd 3 -j 2
+```
+
+`--allow-tools Edit Write` is needed because the agent writes `feedback.md` and changes the fixture code. Runs with and without the plugin by default. Results go to `evals/results/` (gitignored).
+
+The suite covers only feedback typed outside a stage. A case is a single prompt, so the captures at approval points and on tool-call answers are not covered.
+
 ## Models
 
 | Agent | Model |
