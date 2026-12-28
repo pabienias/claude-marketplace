@@ -28,7 +28,7 @@ Add `[r]` to References, numbered after the last one, in the format of the disco
   - Risks: <or none>
   - Lane: unchanged | fast -> full
   - Security review: unchanged | yes - <trigger>
-  - Branch: <the task branch, or a new one when it is merged>
+  - Branch: `<the task branch, or a new one when it is merged>`
 ```
 
 New phases go after the last phase, in the phase format of the plan template, with the id in the title: `### Phase N: <title> (A<n>)`.
