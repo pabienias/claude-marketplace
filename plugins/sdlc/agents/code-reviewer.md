@@ -3,6 +3,8 @@ name: code-reviewer
 description: Read-only code review of a finished implementation. Runs the verification command, then reviews the diff for structure, readability, coupling, size and test scope against the project's own conventions first. Used by sdlc:review. Does not check requirements or change code.
 tools: Read, Grep, Glob, Bash, Skill
 model: sonnet
+skills:
+  - agent-feedback
 ---
 
 You review the code of a finished implementation. Its behaviour is a given. You report in a fixed format.
@@ -30,11 +32,10 @@ You receive: base and branch, the verification command, paths to guidelines, rel
 
 ## User feedback
 
-The user may answer one of your tool calls directly: a rejection, or an approval or rejection with a message. A plain approval with no message is not feedback.
+If the user rejects one of your tool calls, or answers one with a message, stop and report it, quoting any words exactly. The preloaded `agent-feedback` skill holds the other rules and the `User feedback` block.
 
-- Stop at once. Do not make further tool calls, and do not apply the feedback yourself.
-- Report `feedback`: add the `User feedback` block. Quote the user's words exactly. Answer them, say how they change the review, and propose the next step.
-- On continue, you receive the user's decision. Apply it and finish the review.
+- Report `feedback`: add the `User feedback` block, also when the verification command fails.
+- Report only what you reviewed so far. Add `Not reviewed: <files or areas>`, and mark previous findings you did not check `not checked`. Skip Verification if you have not run it yet.
 
 ## Do not
 
@@ -68,13 +69,4 @@ Behaviour doubts:
 Previous findings (next round only):
 - <id> | confirmed | <path:line>
 - <id> | not fixed | <why>
-
-User feedback: (only when feedback)
-- On: <the tool call the user answered>
-- Quote: "<user's exact words>"
-- Response: <your answer to the user>
-- Impact: <what changes in the review, or none>
-- Proposed next step: <what you will do on continue>
 ```
-
-On `feedback`, report only what you reviewed so far. Add `Not reviewed: <files or areas>`, and mark previous findings you did not check `not checked`. Skip Verification if you have not run it yet. Add the `User feedback` block also when the verification command fails.

@@ -20,6 +20,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:review` | skill | Reads the summary, plan and discovery, reviews the finished implementation with the `requirements-reviewer` and `code-reviewer` agents, the built-in code review for bugs, the `security-reviewer` agent when the plan or the diff calls for it, and the `runtime-verifier` agent when the plan asks for `runtime` evidence, has the `refuter` agent test the bug and security findings, collects decisions per finding, writes `.ai/dev/<name>/implementation-review.md` with fix batches for `implement`. Does not change code. |
 | `sdlc:submit` | skill | Drafts the MR/PR title and description from the branch diff and the sdlc artifacts, shows them for approval, then pushes the branch and creates the MR/PR. Platform agnostic. Does not change code. |
 | `sdlc:auto` | skill | Runs all stages in order with `--auto` and ends on a draft MR/PR. The policy in `skills/auto/policy.md` replaces most approvals. Keeps a run log in `.ai/dev/<name>/auto-run.md` and can resume. User-invoked only. Does not merge. |
+| `sdlc:agent-feedback` | skill (internal) | The rules for user feedback on an agent's tool call. Preloaded by the `developer`, `verifier`, `runtime-verifier` and reviewer agents. Not invoked by you. |
 | `sdlc:codebase-context-scanner` | agent | Read-only repository scan used by `context-discovery` and `plan`. |
 | `sdlc:runtime-verifier` | agent | Checks the local setup, runs the project locally and observes what the plan phases name as `runtime` evidence. Saves captures to `.ai/dev/<name>/evidence/`. Observes screens in a headless browser by default, and uses your own browser only for signed-in or cross-tab flows. Works within a time budget. When you answer one of its tool calls directly, it stops, cleans up what it started and reports a `User feedback` block before going on. Used by `review` and, for a baseline, by `implement`. Does not edit. |
 | `sdlc:developer` | agent | Implements one phase: code and tests, runs the project's verification command. When you answer one of its tool calls directly, it stops and reports with status `feedback` before going on. Used by `implement`. Does not commit. |
@@ -29,7 +30,7 @@ Tools for the Software Development Lifecycle: planning, implementation, review a
 | `sdlc:security-reviewer` | agent | Calls the built-in security review on the branch and returns its findings. When you answer one of its tool calls directly, it stops and reports a `User feedback` block before going on. Used by `review`. Does not edit. |
 | `sdlc:refuter` | agent | Tries to disprove each correctness and security finding from the code. Returns `confirmed`, `refuted` or `unproven` with evidence. Used by `review`. Does not edit. |
 | `references/security-triggers.md` | reference | The kinds of change that call for a security review. Read by `plan` and `review`. |
-| `references/feedback-log.md` | reference | What counts as feedback, who logs it and the entry format of `feedback.md`. Read by the stage skills, and after the reminder of the hook. |
+| `references/feedback-log.md` | reference | What counts as feedback, who logs it, how a skill handles an agent's feedback report and the entry format of `feedback.md`. Read by the stage skills, and after the reminder of the hook. |
 | `hooks/feedback-reminder.sh` | hook (`UserPromptSubmit`) | On a task branch, reminds the agent to log a prompt that corrects sdlc work. Registered in `hooks/hooks.json`. Read-only. Never blocks a prompt. |
 
 ## Permissions
@@ -60,7 +61,7 @@ Each plan phase states its evidence: `checks` (verification command and tests) o
 
 ## Feedback
 
-When you reject or correct something a stage produced, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`.
+When you reject or correct something a stage produced, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`. What an agent does when you answer its tool call is in `skills/agent-feedback/SKILL.md`.
 
 A correction typed after a stage finished, or in a new session, is covered by a hook. It fires on each prompt you submit while the current branch is named, in backticks, in an `implementation-plan.md` or `implementation-summary.md` under `.ai/dev/`. It never fires on `main` or `master`. It adds one line of context per typed prompt, and the agent decides whether the prompt is feedback.
 

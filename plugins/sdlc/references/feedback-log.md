@@ -16,6 +16,17 @@
 - Append it once you have acted on the feedback, before your next question or the end of the turn.
 - While no task directory exists, keep the entries in memory and write them with the first file.
 
+## An agent's feedback report
+
+For the running skill. A report with a `User feedback` block means the user answered one of the agent's tool calls directly.
+
+- Handle it as feedback first, whatever its other lines say, such as `fail` or `not available`.
+- Show the `User feedback` block as it is.
+- Ask the user: proceed as proposed, adjust, or stop.
+- Never answer for the user, and never overrule the feedback from the plan.
+- Continue the same agent with the decision.
+- Log it, with `Trigger: tool-call feedback` and that agent as `Target`.
+
 ## Outside a stage
 
 - A prompt that corrects sdlc work while no stage skill runs: you write the entry, with `Trigger: free-text, outside stage`.
