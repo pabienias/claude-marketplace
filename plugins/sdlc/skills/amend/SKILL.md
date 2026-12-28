@@ -45,7 +45,7 @@ Arguments: $ARGUMENTS
 5. **Approve.** Show a short summary, at most ~15 lines: per file what was added and which lines were superseded, the Q&A decisions, core changes, unconfirmed assumptions, the lane and the security review line. Ask with `AskUserQuestion`: approve, change or stop.
    - On change: apply it, log it per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`, show only what changed, and ask again.
    - On approve: set the plan to `Status: approved`.
-   - On stop: leave the plan as `draft` and say so. `sdlc:implement` does not run a draft.
+   - On stop: leave the plan as `draft` and say so. `sdlc:implement` does not run a draft. Log it with `Trigger: stop`, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 6. **Hand-off.**
    - Suggest `sdlc:implement` with the plan path and the branch, then `sdlc:review`, then `sdlc:submit` to create or update the MR/PR.
    - If the review has open fix batches, say so.

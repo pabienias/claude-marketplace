@@ -5,6 +5,7 @@
 ## What counts
 
 - Feedback: a rejection, a change request, or a correction of something a stage produced.
+- A stop at an approval is feedback.
 - Not feedback: a plain approval, picking an offered option, or a new requirement (that is `sdlc:amend`).
 - An option that rejects, asks for changes or overrules a recommendation is feedback.
 - Judge by meaning, not by keywords. Any language.
@@ -40,7 +41,7 @@ For the running skill. A report with a `User feedback` block means the user answ
 - Date: <date>
 - Stage: <stage> / <phase, batch or step>
 - Target: <skill, agent or artifact the feedback is about>
-- Trigger: request changes | reject | tool-call feedback | overrule | missed finding | free-text | free-text, outside stage
+- Trigger: request changes | reject | stop | tool-call feedback | overrule | missed finding | free-text | free-text, outside stage
 - Rejected: <one line: what was proposed or done>
 - Quote: "<user's exact words>"
 - Resolution: <what was done instead, or open>

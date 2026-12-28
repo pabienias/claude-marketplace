@@ -49,7 +49,7 @@ Invoke each stage with the `Skill` tool. Pass `--auto` first, then the name and 
 - A stage asks the human only what the policy lists for it. Record the question and the answer in `auto-run.md`.
 - While a question is open, set `State: waiting`.
 - If the human says stop, record it under Stops and finish with the message below.
-- Log a stop, and a correction of an auto decision, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
+- Log a stop, with `Trigger: stop`, and a correction of an auto decision, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 
 ## Limits
 

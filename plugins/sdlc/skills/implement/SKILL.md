@@ -47,6 +47,7 @@ Check in this order. Collect what fails into questions for the Q&A.
 - If nothing blocks, say so in one line and go on. Do not ask permission to skip.
 - Show the setup: phase count, lane, gated phases, branch, verification command, commit convention, project skills, decisions. Ask for approval with the gate choice: gates as planned, gate every phase, or gate none. See Gates.
 - Log a change the user makes to the shown setup, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`. Picking a gate choice is not one.
+- Log a stop at the setup approval with `Trigger: stop`, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 - After approval: check out the branch, or create it from the current one. For a plan source, create `implementation-summary.md` next to the plan from `${CLAUDE_PLUGIN_ROOT}/skills/implement/template.md` and write the lane, the gate choice and the decisions into it. For a review source, reuse the existing summary.
 - Baseline: for a plan source, if a phase asks for `runtime` evidence of something visible, run the `runtime-verifier` agent in `baseline` mode before the first phase. Pass: the plan path, those phases with their exact states, and viewports for screens, the evidence directory `<dir>/evidence/`, the project skills and a budget of 10 minutes. A report with a `User feedback` block is feedback first: see Phase loop. Else, on `not available`, record the reason in the summary and go on.
 
@@ -75,6 +76,7 @@ Run phases in plan order. Respect `Depends on`. For each phase:
      - Round 2: start a new `developer` agent with `model: opus`. Pass what a new developer gets, plus the findings of both rounds, and say that partial changes exist. Use this agent for the rest of the phase.
 4. **Approve.** Gated phases only. For an ungated phase show the verifier's verdict and the commit message in one line and go to Commit. Show the developer's report, the verifier's report and the proposed commit message. When captures of the phase exist, open at least one per new state, compare it with the design reference, and say what is not aligned yet. Ask: approve and commit, request changes, or stop.
    - On request changes: send the feedback to the developer. Log it. Go back to Verify.
+   - On stop: log it with `Trigger: stop`, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
    - With a review source the user may also choose `auto`: commit the remaining batches without asking while the verifier passes. A `fail` after the fix rounds, a `blocked` report or a `feedback` report still asks.
 5. **Commit.** Stage the files from the developer's report. Commit with the approved message, or the proposed one for an ungated phase. One commit per phase.
 6. **Record.** Tick the steps and mark the phase `[done]`. Update the summary: status, commit, changed lines of the commit without tests, lock files and generated files, deviations, follow-ups. For a review source, also set the status of every item the batch closes to `fixed <commit>` in `implementation-review.md`, and record the batch under Phases in the summary as `Review <round> / Batch N`.

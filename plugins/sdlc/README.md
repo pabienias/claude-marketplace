@@ -61,7 +61,7 @@ Each plan phase states its evidence: `checks` (verification command and tests) o
 
 ## Feedback
 
-When you reject or correct something a stage produced, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`. What an agent does when you answer its tool call is in `skills/agent-feedback/SKILL.md`.
+When you reject or correct something a stage produced, or stop at an approval, the running skill appends one entry with your exact words to `.ai/dev/<name>/feedback.md`. Plain approvals and new requirements are not logged. Logging adds no question and does not change the flow. The log never goes into the MR/PR description. The rules are in `references/feedback-log.md`. What an agent does when you answer its tool call is in `skills/agent-feedback/SKILL.md`.
 
 A correction typed after a stage finished, or in a new session, is covered by a hook. It fires on each prompt you submit while the current branch is named, in backticks, in an `implementation-plan.md` or `implementation-summary.md` under `.ai/dev/`. It never fires on `main` or `master`. It adds one line of context per typed prompt, and the agent decides whether the prompt is feedback.
 
