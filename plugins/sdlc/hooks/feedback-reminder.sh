@@ -29,7 +29,7 @@ esac
 for base in "$session" "$root"; do
   # git grep, because not every grep can limit a recursive search to file names.
   git -C "$base/.ai/dev" grep --no-index -qF -e "$branch" -- '*implementation-plan.md' '*implementation-summary.md' 2>/dev/null || continue
-  printf '%s\n' "sdlc: if this prompt rejects, corrects or asks to redo sdlc work of the current task, append an entry to that task's feedback.md under .ai/dev/ as ${plugin_root}/references/feedback-log.md says; otherwise ignore this line and do not mention it."
+  printf '%s\n' "sdlc: if this prompt rejects, corrects or asks to redo sdlc work of the current task, append an entry to that task's feedback.md under ${base}/.ai/dev/ as ${plugin_root}/references/feedback-log.md says; otherwise ignore this line and do not mention it."
   exit 0
 done
 

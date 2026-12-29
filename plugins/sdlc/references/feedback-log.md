@@ -31,7 +31,7 @@ For the running skill. A report with a `User feedback` block means the user answ
 ## Outside a stage
 
 - A prompt that corrects sdlc work while no stage skill runs: you write the entry, with `Trigger: free-text, outside stage`.
-- No task directory named: it is the one under `.ai/dev/` whose plan or summary names the current branch. When several match, take the one whose summary has exactly this branch on its `Branch:` line; if that leaves several or none, the most recently changed. Do not ask the user.
+- No task directory named: it is the one under `.ai/dev/` whose plan or summary names the whole current branch, not a longer name or a word that contains it. When none does, write no entry. When several do, take the one whose summary has exactly this branch on its `Branch:` line, else the most recently changed of them. Do not ask the user.
 - `Stage` and `Target` name the stage whose output is corrected.
 - If you change code for it outside `sdlc:implement`, say so in `Resolution`.
 
