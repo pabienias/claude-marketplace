@@ -43,9 +43,9 @@ Arguments: $ARGUMENTS
    - Summary, if present: add the decision, the new phases and the follow-ups. Set its status to `in progress`.
    - Review: leave it as it is.
 5. **Approve.** Show a short summary, at most ~15 lines: per file what was added and which lines were superseded, the Q&A decisions, core changes, unconfirmed assumptions, the lane and the security review line. Ask with `AskUserQuestion`: approve, change or stop.
-   - On change: apply it, show only what changed, and ask again.
+   - On change: apply it, log it per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`, show only what changed, and ask again.
    - On approve: set the plan to `Status: approved`.
-   - On stop: leave the plan as `draft` and say so. `sdlc:implement` does not run a draft.
+   - On stop: leave the plan as `draft` and say so. `sdlc:implement` does not run a draft. Log it with `Trigger: stop`, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 6. **Hand-off.**
    - Suggest `sdlc:implement` with the plan path and the branch, then `sdlc:review`, then `sdlc:submit` to create or update the MR/PR.
    - If the review has open fix batches, say so.
@@ -57,4 +57,5 @@ Arguments: $ARGUMENTS
 - One amendment per run. Ids never change. Every document it touches gets the same id and date.
 - Never edit source files, tests or the ticket. Never commit.
 - Every question goes through `AskUserQuestion`.
+- Free-text feedback during this stage is logged the same way. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 - Short and plain. Technology agnostic.

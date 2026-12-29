@@ -37,7 +37,7 @@ Arguments: $ARGUMENTS
    - Notes: only what someone must act on, from the diff and the follow-ups.
    - Leave out: verification results and coverage, evidence levels, review rounds and ids, decisions about internal details, and follow-ups that do not block the merge or release.
    - Keep to the template's limits. Cut until it fits.
-2. **Approve.** Show the title and description. Ask with `AskUserQuestion`: create, create as draft, change, or stop. Apply changes and ask again.
+2. **Approve.** Show the title and description. Ask with `AskUserQuestion`: create, create as draft, change, or stop. Apply changes and ask again. Log each change to the title or description, and a stop with `Trigger: stop`, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 3. **Create.** Push the branch if needed. Create the MR/PR against the target branch with the approved title and description. Without a CLI or tool, give the user the final text.
 4. **Hand-off.** Show the MR/PR link.
 
@@ -53,3 +53,5 @@ Only when the arguments contain `--auto`. `sdlc:auto` sets it. Read `${CLAUDE_PL
 - Write a conditional section only when it has content.
 - Every question goes through `AskUserQuestion`.
 - Short and simple. Core facts only. When in doubt, leave it out.
+- Never put the feedback log into the MR/PR title or description.
+- Free-text feedback during this stage is logged the same way. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.

@@ -127,6 +127,11 @@ Do not show the full plan in chat. The user reviews it in the file.
 
 On revise, read the existing plan and the new context. Propose only the changes, apply them after approval, and keep unchanged parts as they are. Keep its status unless the user rejects the changes.
 
+## Feedback log
+
+- Log `request changes` and `reject` from Output, and a later revise that corrects the plan, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
+- Free-text feedback during this stage is logged the same way.
+
 ## Guideline attachments
 
 Only if a topic is too detailed for the plan but needed for implementation (for example an interface contract or data notes), create `<dir>/guidelines/<topic>.md`. Link it from the plan. Do not create attachments in advance. No code.

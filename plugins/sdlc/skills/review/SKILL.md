@@ -44,6 +44,7 @@ Arguments: $ARGUMENTS
    - Correctness: see Correctness track.
    - Security: see Security track.
    - Earlier evidence covers a phase when it was taken at the reviewed commit, or when nothing since its commit changes what the phase observes. Then skip the `runtime-verifier` for that phase and cite the evidence.
+   - A report with a `User feedback` block from the `code-reviewer`, `requirements-reviewer`, `security-reviewer` or `runtime-verifier`: handle it per "An agent's feedback report" in `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`. The other agents keep running. Go on to the next step only after the continued agent has reported.
 2. **Evidence.** Set the evidence level: `checks only` when no phase asks for `runtime` evidence, else the level the `runtime-verifier` reports or the cited evidence shows. An observation with `fail` or `not observed` sets its requirement row to `partial` or `missing`, with the observation as evidence. `not available` is not a finding: record the reason and what to fix.
 3. **Gate.** If the verification command failed, set status `blocked`. Write the document with the gate result and one fix batch: make verification pass. Stop.
 4. **Refute.** Only when the correctness or the security track returned findings. Pass them to the `refuter` agent with base and branch: id, claim and `path:line` only. No plan, no summary, no opinion. Record its verdict per finding. A `refuted` finding goes under Dropped with the quoted line. Findings of the `code-reviewer` do not go to the refuter.
@@ -101,6 +102,7 @@ When the lane is `fast`:
 - Ask per group with `AskUserQuestion` - correctness and security findings first, then per severity: accept the recommendations, decide per id, or no action for the group. Per-id answers may come as chat text: `<id>: fix | no action | defer | owner <who>`, with an optional note.
 - Answer every per-id answer by its id before recording it. Push back once, with the reason, when it contradicts a requirement or a recorded decision. Then record what the user decided.
 - Carry the user's notes into the fix batch steps.
+- Log each decision that differs from the recommendation and each finding the user adds, per `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`. Target: the reviewer agent, or the built-in code review, that produced or missed it.
 
 ## Next round
 
@@ -117,11 +119,12 @@ Only when the arguments contain `--auto`. `sdlc:auto` sets it. Read `${CLAUDE_PL
 
 ## Rules
 
-- Never edit source files. You edit only `implementation-review.md`.
+- Never edit source files. You edit only `implementation-review.md` and the feedback log.
 - Technology agnostic. The project's guidelines, skills and surrounding code define the conventions. A project convention wins over a general pattern. The agents mark a fix that conflicts with a convention as `incompatible`; the user decides.
 - A behaviour change is never a finding of the `code-reviewer`. It is a requirement gap or a follow-up. Wrong behaviour that the correctness track reports is a finding of its own kind.
 - Never pass the built-in code review an option that changes files or posts comments.
 - A finding needs evidence as `path:line`. No evidence, no finding.
 - A decision recorded in the summary is a given. Report it only if the user reopens it, or once, marked `decided`, when it conflicts with a guideline or a project skill.
 - Every question goes through `AskUserQuestion`. Per-id decisions may also come as chat text.
+- Free-text feedback during this stage is logged the same way. See `${CLAUDE_PLUGIN_ROOT}/references/feedback-log.md`.
 - Short messages. Facts and `path:line`. No narration.
